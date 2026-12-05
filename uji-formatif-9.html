@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Formatif 9 - HOTS: Menuju Generasi Sehat & Berakhlak Mulia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; min-height: 100vh; }
+  
+  header {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    color: white; padding: 3rem 2rem; text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .hero p { font-size: 1.1rem; opacity: 0.95; }
+  
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  
+  .info-box {
+    background: white; padding: 1.5rem; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2rem;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    text-align: center;
+  }
+  .info-item .num { font-size: 2rem; font-weight: bold; color: #f59e0b; }
+  .info-item .label { color: #64748b; font-size: 0.9rem; }
+  
+  .soal {
+    background: white; padding: 2rem; margin-bottom: 1.5rem;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #f59e0b;
+    transition: 0.3s;
+  }
+  .soal:hover { transform: translateX(5px); }
+  .soal-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .soal-num {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; flex-shrink: 0;
+  }
+  .soal-text { font-size: 1.05rem; font-weight: 600; color: #1e293b; }
+  .soal-level {
+    display: inline-block; background: #fef3c7; color: #92400e;
+    padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem;
+    font-weight: bold; margin-left: 0.5rem;
+  }
+  
+  .pilihan { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+  .pilihan label {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: #f8fafc; padding: 0.9rem 1.2rem;
+    border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: 0.2s;
+  }
+  .pilihan label:hover { background: #fef3c7; border-color: #fbbf24; }
+  .pilihan input[type="radio"] {
+    width: 20px; height: 20px; accent-color: #f59e0b; cursor: pointer;
+  }
+  
+  .btn-container { text-align: center; margin: 2rem 0; }
+  .btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  }
+  .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); }
+  .btn-back {
+    background: white; color: #f59e0b; border: 2px solid #f59e0b;
+    margin-right: 1rem;
+  }
+  .btn-back:hover { background: #f59e0b; color: white; }
+  
+  .hasil {
+    display: none; background: white; padding: 2.5rem;
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 2rem 0; text-align: center;
+  }
+  .hasil.show { display: block; animation: fadeIn 0.5s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hasil h2 { color: #0f766e; font-size: 2rem; margin-bottom: 1rem; }
+  .skor {
+    font-size: 4rem; font-weight: bold; margin: 1rem 0;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .predikat {
+    display: inline-block; padding: 0.5rem 1.5rem;
+    border-radius: 50px; font-weight: bold; margin: 1rem 0;
+    font-size: 1.2rem;
+  }
+  .predikat.sangat-baik { background: #dcfce7; color: #166534; }
+  .predikat.baik { background: #dbeafe; color: #1e40af; }
+  .predikat.cukup { background: #fef3c7; color: #92400e; }
+  .predikat.perlu-belajar { background: #fee2e2; color: #991b1b; }
+  
+  .pembahasan { display: none; margin-top: 2rem; }
+  .pembahasan.show { display: block; }
+  .pembahasan-item {
+    background: white; padding: 1.5rem; margin-bottom: 1rem;
+    border-radius: 10px; border-left: 5px solid #0d9488;
+  }
+  .pembahasan-item.benar { border-left-color: #10b981; background: #f0fdf4; }
+  .pembahasan-item.salah { border-left-color: #ef4444; background: #fef2f2; }
+  .pembahasan-item h4 { margin-bottom: 0.5rem; }
+  .pembahasan-item .status {
+    display: inline-block; padding: 0.2rem 0.8rem;
+    border-radius: 50px; font-size: 0.85rem; font-weight: bold;
+    margin-left: 0.5rem;
+  }
+  .status.benar { background: #10b981; color: white; }
+  .status.salah { background: #ef4444; color: white; }
+  
+  footer {
+    background: #d97706; color: white;
+    padding: 2rem; text-align: center; margin-top: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.8rem; }
+    .soal { padding: 1.2rem; }
+    .skor { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">📝 Uji Formatif 9 - HOTS</div>
+    <nav class="nav-links">
+      <a href="9.html">← Kembali ke Materi</a>
+      <a href="index.html">🏠 Beranda</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 9 - HOTS</span>
+  <h1>Uji Formatif</h1>
+  <p>Higher Order Thinking Skills: Analisis, Evaluasi, dan Kreasi</p>
+</section>
+
+<div class="container">
+
+  <div class="info-box">
+    <div class="info-item">
+      <div class="num">10</div>
+      <div class="label">Soal HOTS</div>
+    </div>
+    <div class="info-item">
+      <div class="num">30</div>
+      <div class="label">Menit</div>
+    </div>
+    <div class="info-item">
+      <div class="num">100</div>
+      <div class="label">Nilai Maksimal</div>
+    </div>
+  </div>
+
+  <form id="quizForm">
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">1</div>
+        <div><div class="soal-text">Seorang siswa madrasah sering sakit-sakitan, sulit konsentrasi, dan mudah marah. Setelah dianalisis, ternyata ia sering begadang, makan junk food, dan jarang olahraga. Analisis HOTS yang paling tepat untuk kasus ini adalah... <span class="soal-level">C4 - Analisis</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q1" value="a"> a. Siswa tersebut hanya perlu minum vitamin</label>
+        <label><input type="radio" name="q1" value="b"> b. Masalahnya multidimensi: jasmani (pola makan & kurang gerak), rohani (tidur tidak sesuai sunnah), dan perlu intervensi holistik</label>
+        <label><input type="radio" name="q1" value="c"> c. Siswa tersebut harus dipindahkan ke madrasah lain</label>
+        <label><input type="radio" name="q1" value="d"> d. Masalahnya hanya kurang tidur, cukup suruh tidur lebih awal</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">2</div>
+        <div><div class="soal-text">Di sebuah madrasah, 15 siswa terjangkit influenza dalam seminggu. Kelas menggunakan AC dan jendela selalu tertutup. Evaluasi HOTS yang paling tepat adalah... <span class="soal-level">C5 - Evaluasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q2" value="a"> a. Ini adalah takdir Allah, tidak perlu ditangani</label>
+        <label><input type="radio" name="q2" value="b"> b. Kebijakan madrasah tidak sesuai prinsip pencegahan: ventilasi buruk, tidak ada protokol sakit, dan perlu perbaikan sistemik</label>
+        <label><input type="radio" name="q2" value="c"> c. Cukup berikan obat flu kepada semua siswa</label>
+        <label><input type="radio" name="q2" value="d"> d. Tutup madrasah selama sebulan</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">3</div>
+        <div><div class="soal-text">Fatimah (16 tahun) kecanduan media sosial, sering membandingkan diri dengan influencer, dan mengalami cyberbullying. Solusi kreatif (C6) yang paling komprehensif adalah... <span class="soal-level">C6 - Kreasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q3" value="a"> a. Larang Fatimah menggunakan HP selamanya</label>
+        <label><input type="radio" name="q3" value="b"> b. Program "Digital Detox Islami": batasi media sosial, ganti dengan Al-Qur'an, unfollow akun negatif, dan perbanyak silaturahmi nyata</label>
+        <label><input type="radio" name="q3" value="c"> c. Suruh Fatimah membuat akun media sosial baru</label>
+        <label><input type="radio" name="q3" value="d"> d. Abaikan saja, nanti juga sembuh sendiri</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">4</div>
+        <div><div class="soal-text">Dalam kerangka berpikir HOTS untuk masalah kesehatan, urutan yang benar adalah... <span class="soal-level">C4 - Analisis</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q4" value="a"> a. Kreasi → Identifikasi → Evaluasi → Implementasi</label>
+        <label><input type="radio" name="q4" value="b"> b. Identifikasi → Analisis → Evaluasi → Kreasi → Implementasi → Evaluasi Hasil</label>
+        <label><input type="radio" name="q4" value="c"> c. Evaluasi → Kreasi → Identifikasi → Analisis</label>
+        <label><input type="radio" name="q4" value="d"> d. Implementasi → Evaluasi → Identifikasi → Kreasi</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">5</div>
+        <div><div class="soal-text">Seorang siswa madrasah ingin menjadi agen perubahan kesehatan di lingkungannya. Tindakan C6 (kreasi) yang paling inovatif dan berdampak luas adalah... <span class="soal-level">C6 - Kreasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q5" value="a"> a. Hanya menjaga kesehatan diri sendiri</label>
+        <label><input type="radio" name="q5" value="b"> b. Menginisiasi program "Kader Kesehatan Madrasah" dengan sosialisasi P3K, gerakan bebas junk food, dan konten edukasi di media sosial</label>
+        <label><input type="radio" name="q5" value="c"> c. Mengeluh tentang kondisi kesehatan di madrasah tanpa aksi</label>
+        <label><input type="radio" name="q5" value="d"> d. Menunggu guru yang menangani masalah kesehatan</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">6</div>
+        <div><div class="soal-text">Ahmad (15 tahun) sering begadang, makan junk food, dan shalat tidak khusyuk. Jika Anda menerapkan rumus 1/3 Rasulullah dan adab tidur Islami, program transformasi 30 hari yang paling tepat adalah... <span class="soal-level">C6 - Kreasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q6" value="a"> a. Langsung puasa setiap hari tanpa persiapan</label>
+        <label><input type="radio" name="q6" value="b"> b. Minggu 1: perbaiki tidur & sarapan sehat; Minggu 2: tambah olahraga; Minggu 3: perbaiki shalat & dzikir; Minggu 4: evaluasi & jadi teladan</label>
+        <label><input type="radio" name="q6" value="c"> c. Suruh Ahmad berhenti sekolah untuk fokus kesehatan</label>
+        <label><input type="radio" name="q6" value="d"> d. Berikan obat tidur agar Ahmad cepat tidur</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">7</div>
+        <div><div class="soal-text">Dalam kasus wabah influenza di madrasah, analisis rantai penularan menunjukkan bahwa siswa sakit tetap masuk kelas. Mata rantai yang paling tepat diputus adalah... <span class="soal-level">C4 - Analisis</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q7" value="a"> a. Memberikan vitamin kepada semua siswa sehat</label>
+        <label><input type="radio" name="q7" value="b"> b. Kebijakan "sakit tetap di rumah" untuk memutus reservoir dan mode penularan</label>
+        <label><input type="radio" name="q7" value="c"> c. Menutup semua jendela kelas</label>
+        <label><input type="radio" name="q7" value="d"> d. Membiarkan saja karena akan sembuh sendiri</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">8</div>
+        <div><div class="soal-text">Hadis "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya" (HR. Ahmad) menjadi dasar bahwa generasi madrasah harus... <span class="soal-level">C5 - Evaluasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q8" value="a"> a. Fokus pada prestasi akademik saja</label>
+        <label><input type="radio" name="q8" value="b"> b. Menjadi agen perubahan kesehatan yang bermanfaat bagi keluarga, madrasah, dan masyarakat</label>
+        <label><input type="radio" name="q8" value="c"> c. Menghindari tanggung jawab sosial</label>
+        <label><input type="radio" name="q8" value="d"> d. Hanya mementingkan kesehatan diri sendiri</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">9</div>
+        <div><div class="soal-text">Seorang siswa madrasah ingin membuat konten edukasi kesehatan Islami di media sosial. Prinsip HOTS (C6) yang harus diterapkan adalah... <span class="soal-level">C6 - Kreasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q9" value="a"> a. Copy-paste konten dari internet tanpa verifikasi</label>
+        <label><input type="radio" name="q9" value="b"> b. Membuat konten orisinal yang mengintegrasikan dalil Al-Qur'an/Hadis dengan bukti ilmiah, serta mudah dipahami remaja</label>
+        <label><input type="radio" name="q9" value="c"> c. Hanya posting gambar tanpa penjelasan</label>
+        <label><input type="radio" name="q9" value="d"> d. Membuat konten yang menakut-nakuti tanpa solusi</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">10</div>
+        <div><div class="soal-text">Integrasi 7 bab kesehatan Islami (fondasi, kebersihan, nutrisi, mental, fisik, pencegahan, darurat) dalam kehidupan sehari-hari disebut... <span class="soal-level">C5 - Evaluasi</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q10" value="a"> a. Kesehatan parsial (hanya fokus satu aspek)</label>
+        <label><input type="radio" name="q10" value="b"> b. Kesehatan holistik Islami yang seimbang antara jasmani, rohani, dan sosial</label>
+        <label><input type="radio" name="q10" value="c"> c. Kesehatan modern tanpa nilai Islami</label>
+        <label><input type="radio" name="q10" value="d"> d. Kesehatan tradisional tanpa bukti ilmiah</label>
+      </div>
+    </div>
+
+    <div class="btn-container">
+      <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ Submit Jawaban</button>
+    </div>
+  </form>
+
+  <div class="hasil" id="hasil">
+    <h2>🎉 Hasil Uji Formatif HOTS Anda</h2>
+    <div class="skor" id="skorAkhir">0</div>
+    <div>Nilai Anda dari 100</div>
+    <div class="predikat" id="predikat">-</div>
+    <p id="pesanHasil" style="margin-top: 1rem; color: #64748b;"></p>
+    <div class="btn-container" style="margin-top: 2rem;">
+      <button type="button" class="btn btn-back" onclick="togglePembahasan()">📖 Lihat Pembahasan</button>
+      <a href="9.html" class="btn btn-submit">🔁 Ulangi Materi</a>
+    </div>
+  </div>
+
+  <div class="pembahasan" id="pembahasan"></div>
+
+  <div class="btn-container">
+    <a href="9.html" class="btn btn-back">← Kembali ke Materi</a>
+    <a href="index.html" class="btn btn-submit">🏠 Ke Beranda</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Uji Formatif Bab 9 - HOTS</p>
+</footer>
+
+<script>
+  const kunciJawaban = {
+    q1: { jawaban: 'b', pembahasan: 'Masalah kesehatan bersifat multidimensi. Analisis HOTS harus mencakup jasmani (pola makan, olahraga), rohani (tidur sesuai sunnah), dan memerlukan intervensi holistik, bukan hanya satu aspek.' },
+    q2: { jawaban: 'b', pembahasan: 'Evaluasi HOTS menunjukkan kebijakan madrasah tidak sesuai prinsip pencegahan: ventilasi buruk (jendela tertutup), tidak ada protokol "sakit di rumah", dan perlu perbaikan sistemik.' },
+    q3: { jawaban: 'b', pembahasan: 'Solusi C6 harus komprehensif: Digital Detox Islami mencakup pembatasan media sosial, penggantian dengan Al-Qur'an, kurasi akun positif, dan penguatan silaturahmi nyata.' },
+    q4: { jawaban: 'b', pembahasan: 'Kerangka HOTS yang benar: Identifikasi masalah → Analisis penyebab → Evaluasi dampak → Kreasi solusi → Implementasi → Evaluasi hasil.' },
+    q5: { jawaban: 'b', pembahasan: 'Tindakan C6 yang inovatif: menginisiasi program "Kader Kesehatan Madrasah" dengan sosialisasi P3K, gerakan bebas junk food, dan konten edukasi — bukan hanya pasif atau mengeluh.' },
+    q6: { jawaban: 'b', pembahasan: 'Program transformasi 30 hari yang sistematis: Minggu 1 (tidur & sarapan), Minggu 2 (olahraga), Minggu 3 (shalat & dzikir), Minggu 4 (evaluasi & jadi teladan).' },
+    q7: { jawaban: 'b', pembahasan: 'Memutus mata rantai "reservoir" (sumber penularan) dengan kebijakan "sakit tetap di rumah" adalah langkah paling efektif untuk menghentikan wabah.' },
+    q8: { jawaban: 'b', pembahasan: 'Hadis HR. Ahmad tentang "sebaik-baik manusia" menjadi dasar bahwa generasi madrasah harus menjadi agen perubahan yang bermanfaat bagi keluarga, madrasah, dan masyarakat.' },
+    q9: { jawaban: 'b', pembahasan: 'Konten edukasi HOTS harus orisinal, mengintegrasikan dalil dengan bukti ilmiah, dan mudah dipahami remaja — bukan copy-paste atau menakut-nakuti tanpa solusi.' },
+    q10: { jawaban: 'b', pembahasan: 'Integrasi 7 bab menghasilkan kesehatan holistik Islami yang seimbang antara jasmani, rohani, dan sosial — bukan parsial atau hanya satu aspek.' }
+  };
+
+  function submitQuiz() {
+    let benar = 0;
+    let total = Object.keys(kunciJawaban).length;
+    let pembahasanHTML = '<h2 style="color: #0f766e; margin-bottom: 1.5rem;">📖 Pembahasan Lengkap</h2>';
+    
+    for (let i = 1; i <= total; i++) {
+      const name = 'q' + i;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const userAnswer = selected ? selected.value : '-';
+      const correct = kunciJawaban[name].jawaban;
+      const isCorrect = userAnswer === correct;
+      
+      if (isCorrect) benar++;
+      
+      pembahasanHTML += `
+        <div class="pembahasan-item ${isCorrect ? 'benar' : 'salah'}">
+          <h4>Soal ${i} <span class="status ${isCorrect ? 'benar' : 'salah'}">${isCorrect ? '✓ BENAR' : '✗ SALAH'}</span></h4>
+          <p><strong>Jawaban Anda:</strong> ${userAnswer.toUpperCase()} | <strong>Jawaban Benar:</strong> ${correct.toUpperCase()}</p>
+          <p style="margin-top: 0.5rem;"><strong>💡 Pembahasan:</strong> ${kunciJawaban[name].pembahasan}</p>
+        </div>
+      `;
+    }
+    
+    const nilai = Math.round((benar / total) * 100);
+    document.getElementById('skorAkhir').textContent = nilai;
+    
+    let predikat = '', pesan = '', kelas = '';
+    if (nilai >= 85) { predikat = '🌟 SANGAT BAIK'; pesan = 'Masya Allah! Kemampuan HOTS Anda luar biasa. Siap menghadapi UAS!'; kelas = 'sangat-baik'; }
+    else if (nilai >= 70) { predikat = '👍 BAIK'; pesan = 'Alhamdulillah, pemahaman HOTS Anda sudah baik. Lanjutkan ke UAS!'; kelas = 'baik'; }
+    else if (nilai >= 55) { predikat = '📚 CUKUP'; pesan = 'Cukup baik, namun perlu melatih lebih banyak analisis kasus.'; kelas = 'cukup'; }
+    else { predikat = '📖 PERLU BELAJAR LAGI'; pesan = 'Jangan menyerah! Silakan baca ulang materi Bab 9 dan coba lagi.'; kelas = 'perlu-belajar'; }
+    
+    const predikatEl = document.getElementById('predikat');
+    predikatEl.textContent = predikat;
+    predikatEl.className = 'predikat ' + kelas;
+    document.getElementById('pesanHasil').textContent = pesan;
+    
+    document.getElementById('pembahasan').innerHTML = pembahasanHTML;
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('hasil').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  function togglePembahasan() {
+    const p = document.getElementById('pembahasan');
+    p.classList.toggle('show');
+    if (p.classList.contains('show')) {
+      p.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 2 - Thaharah: Kebersihan Diri & Lingkungan</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '💧'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .table-container { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+  th { background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 1rem; text-align: left; }
+  td { padding: 0.9rem 1rem; border-bottom: 1px solid #e2e8f0; }
+  tr:hover { background: #f0fdfa; }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">💧 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-2.html">📝 Uji Formatif</a>
+      <a href="3.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 2</span>
+  <h1>Thaharah: Kebersihan Diri & Lingkungan</h1>
+  <p>Memahami thaharah sebagai fondasi kesehatan preventif dalam Islam, mencakup bersuci, kebersihan pribadi, dan kelestarian lingkungan.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- PENGERTIAN -->
+  <div class="section">
+    <h2>🌊 A. Pengertian Thaharah</h2>
+    <p><strong>Thaharah</strong> (الطهارة) secara bahasa berarti <em>bersih</em> atau <em>suci</em>. Secara istilah, thaharah adalah membersihkan diri dari hadats dan najis dengan cara yang ditentukan syariat Islam, menggunakan media yang sah seperti air atau tanah yang suci.</p>
+    <p>Thaharah bukan sekadar ritual ibadah, melainkan <strong>sistem kesehatan preventif</strong> yang telah diajarkan Rasulullah SAW sejak 14 abad lalu. Praktik thaharah terbukti secara ilmiah mampu mencegah penyebaran penyakit, menjaga kebersihan kulit, dan meningkatkan kualitas hidup.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ</div>
+      <div class="terjemah">"Sesungguhnya Allah menyukai orang-orang yang bertaubat dan menyukai orang-orang yang mensucikan diri."</div>
+      <span class="sumber">— QS. Al-Baqarah [2]: 222</span>
+    </div>
+    
+    <div class="hadis-box">
+      <div class="arabic">الطُّهُورُ شَطْرُ الْإِيمَانِ</div>
+      <div class="terjemah">"Kebersihan (thaharah) adalah separuh dari iman."</div>
+      <span class="sumber">— HR. Muslim no. 223</span>
+    </div>
+  </div>
+
+  <!-- MACAM AIR -->
+  <div class="section">
+    <h2>💧 B. Macam-Macam Air untuk Bersuci</h2>
+    <p>Dalam Islam, tidak semua air dapat digunakan untuk bersuci. Para ulama membagi air menjadi beberapa kategori berdasarkan hukum penggunaannya:</p>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Air</th>
+            <th>Pengertian</th>
+            <th>Hukum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Air Mutlaq</strong></td>
+            <td>Air suci dan mensucikan (air hujan, sumur, laut, salju)</td>
+            <td>✅ Boleh untuk thaharah</td>
+          </tr>
+          <tr>
+            <td><strong>Air Musta'mal</strong></td>
+            <td>Air bekas digunakan bersuci (wudhu/mandi wajib)</td>
+            <td>⚠️ Tidak untuk thaharah ulang</td>
+          </tr>
+          <tr>
+            <td><strong>Air Mutanajjis</strong></td>
+            <td>Air yang terkena najis (berubah warna, bau, rasa)</td>
+            <td>❌ Tidak boleh untuk thaharah</td>
+          </tr>
+          <tr>
+            <td><strong>Air Campuran</strong></td>
+            <td>Air dicampur benda suci (sabun, kopi, teh)</td>
+            <td>⚠️ Tidak mensucikan</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- WUDHU -->
+  <div class="section">
+    <h2>🤲 C. Wudhu dan Manfaat Kesehatannya</h2>
+    <p><strong>Wudhu</strong> adalah bersuci dengan air untuk menghilangkan hadats kecil sebelum melaksanakan shalat. Wudhu memiliki 4 fardhu (rukun) dan beberapa sunnah yang harus diperhatikan.</p>
+    
+    <h3>Rukun Wudhu:</h3>
+    <ul class="styled-list">
+      <li>Niat di dalam hati karena Allah SWT</li>
+      <li>Membasuh seluruh wajah (termasuk berkumur dan istinsyaq)</li>
+      <li>Membasuh kedua tangan sampai siku</li>
+      <li>Mengusap sebagian kepala</li>
+      <li>Membasuh kedua kaki sampai mata kaki</li>
+      <li>Tertib (berurutan)</li>
+    </ul>
+    
+    <h3>🔬 Manfaat Wudhu bagi Kesehatan:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🧼</div>
+        <h4>Kebersihan Kulit</h4>
+        <p>Membasuh wajah dan tangan 5 kali sehari menghilangkan kotoran, minyak, dan bakteri penyebab jerawat serta infeksi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">👃</div>
+        <h4>Kesehatan Pernapasan</h4>
+        <p>Istinsyaq (menghirup air ke hidung) membersihkan saluran pernapasan dari debu, alergen, dan mikroba.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🦷</div>
+        <h4>Kesehatan Mulut</h4>
+        <p>Berkumur saat wudhu mencegah bau mulut, karies gigi, dan infeksi gusi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧠</div>
+        <h4>Ketenangan Pikiran</h4>
+        <p>Air dingin pada anggota wudhu merangsang saraf, menurunkan stres, dan meningkatkan fokus.</p>
+      </div>
+    </div>
+    
+    <div class="hadis-box">
+      <div class="arabic">مَنْ تَوَضَّأَ فَأَحْسَنَ الْوُضُوءَ خَرَجَتْ خَطَايَاهُ مِنْ جَسَدِهِ حَتَّى تَخْرُجَ مِنْ تَحْتِ أَظْفَارِهِ</div>
+      <div class="terjemah">"Barangsiapa berwudhu dan menyempurnakan wudhunya, maka keluarlah dosa-dosanya dari tubuhnya, hingga keluar dari bawah kuku-kukunya."</div>
+      <span class="sumber">— HR. Muslim no. 245</span>
+    </div>
+  </div>
+
+  <!-- MANDI WAJIB -->
+  <div class="section">
+    <h2>🚿 D. Mandi Wajib (Mandi Junub)</h2>
+    <p><strong>Mandi wajib</strong> adalah meratakan air ke seluruh tubuh dari ujung rambut hingga ujung kaki dengan niat menghilangkan hadats besar. Mandi wajib diwajibkan dalam kondisi tertentu sesuai syariat Islam.</p>
+    
+    <h3>Kewajiban Mandi Wajib:</h3>
+    <ul class="styled-list">
+      <li>Niat mandi wajib karena Allah SWT</li>
+      <li>Meratakan air ke seluruh tubuh tanpa terkecuali</li>
+      <li>Memastikan tidak ada bagian yang terlewat, termasuk lipatan kulit</li>
+    </ul>
+    
+    <h3>🔬 Manfaat Mandi Wajib bagi Kesehatan:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🦠</div>
+        <h4>Eliminasi Bakteri</h4>
+        <p>Mandi menyeluruh menghilangkan bakteri, jamur, dan sel kulit mati yang menumpuk di tubuh.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">💆</div>
+        <h4>Relaksasi Otot</h4>
+        <p>Air yang mengalir ke seluruh tubuh merelaksasi otot, melancarkan peredaran darah, dan mengurangi ketegangan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">✨</div>
+        <h4>Penyegaran Kulit</h4>
+        <p>Membuka pori-pori kulit, membersihkan keringat, dan mencegah penyakit kulit seperti biang keringat.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧘</div>
+        <h4>Kesehatan Mental</h4>
+        <p>Mandi membersihkan memberikan efek psikologis positif: rasa segar, percaya diri, dan ketenangan jiwa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAYAMMUM -->
+  <div class="section">
+    <h2>🏜️ E. Tayammum: Alternatif saat Tidak Ada Air</h2>
+    <p><strong>Tayammum</strong> adalah bersuci dengan debu/tanah yang suci sebagai pengganti wudhu atau mandi wajib ketika:</p>
+    <ul class="styled-list">
+      <li>Tidak menemukan air dalam jarak pencarian yang wajar</li>
+      <li>Sakit yang diperparah oleh penggunaan air</li>
+      <li>Air yang ada hanya cukup untuk minum (darurat)</li>
+      <li>Suhu sangat dingin dan dikhawatirkan membahayakan kesehatan</li>
+    </ul>
+    
+    <div class="ayat-box">
+      <div class="arabic">فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُمْ مِنْهُ</div>
+      <div class="terjemah">"Maka bertayammumlah dengan tanah yang baik (suci); usaplah wajahmu dan tanganmu dengan tanah itu."</div>
+      <span class="sumber">— QS. Al-Maidah [5]: 6</span>
+    </div>
+    
+    <p>Islam menunjukkan <strong>fleksibilitas dan rahmat</strong> — ketika air tidak tersedia atau berbahaya bagi kesehatan, Allah memberikan kemudahan melalui tayammum. Ini adalah bentuk <em>rukhsah</em> (keringanan) yang menunjukkan kesempurnaan syariat Islam.</p>
+  </div>
+
+  <!-- ISTINJA -->
+  <div class="section">
+    <h2>🧻 F. Istinja dan Kebersihan Pribadi</h2>
+    <p><strong>Istinja</strong> adalah membersihkan diri setelah buang air kecil atau buang air besar dengan menggunakan air atau benda suci yang dapat menghilangkan najis (seperti tisu, batu, atau daun).</p>
+    
+    <h3>Adab Buang Air dalam Islam:</h3>
+    <ul class="styled-list">
+      <li>Masuk toilet dengan kaki kiri, keluar dengan kaki kanan</li>
+      <li>Membaca doa sebelum masuk tempat buang air</li>
+      <li>Tidak menghadap atau membelakangi kiblat</li>
+      <li>Berbicara seperlunya (menghindari dzikir/salam)</li>
+      <li>Membersihkan dengan tangan kiri, bukan kanan</li>
+      <li>Mencuci tangan dengan sabun setelah istinja</li>
+    </ul>
+    
+    <h3>🔬 Manfaat Istinja bagi Kesehatan:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🦠</div>
+        <h4>Pencegahan Infeksi</h4>
+        <p>Membersihkan dengan air mencegah infeksi saluran kemih (ISK) dan iritasi kulit.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧼</div>
+        <h4>Kebersihan Optimal</h4>
+        <p>Air lebih efektif menghilangkan bakteri E. coli dan patogen lain dibanding tisu saja.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEBERSIHAN LINGKUNGAN -->
+  <div class="section">
+    <h2>🌳 G. Kebersihan Lingkungan dalam Islam</h2>
+    <p>Islam tidak hanya mengajarkan kebersihan diri, tetapi juga <strong>kebersihan lingkungan</strong>. Lingkungan yang bersih adalah cerminan keimanan seseorang dan tanggung jawab sebagai khalifah di bumi.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ شُعْبَةٌ مِنَ الْإِيمَانِ</div>
+      <div class="terjemah">"Menyingkirkan gangguan dari jalan adalah salah satu cabang dari iman."</div>
+      <span class="sumber">— HR. Muslim no. 35</span>
+    </div>
+    
+    <h3>Prinsip Kebersihan Lingkungan:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🗑️</div>
+        <h4>Buang Sampah pada Tempatnya</h4>
+        <p>Mencegah pencemaran tanah, air, dan udara yang menjadi sumber berbagai penyakit.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">💧</div>
+        <h4>Menjaga Sumber Air</h4>
+        <p>Tidak membuang limbah ke sungai/danau. Rasulullah melarang buang hajat di sumber air.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌱</div>
+        <h4>Menghijaukan Lingkungan</h4>
+        <p>Menanam pohon adalah sedekah. Pohon menghasilkan oksigen dan menyejukkan lingkungan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏠</div>
+        <h4>Kebersihan Rumah</h4>
+        <p>Rumah bersih mencegah berkembang biaknya nyamuk, tikus, kecoa, dan patogen lainnya.</p>
+      </div>
+    </div>
+    
+    <div class="hadis-box">
+      <div class="terjemah" style="font-style: italic; font-size: 1.1rem;">"Iman itu memiliki tujuh puluh lebih cabang. Yang paling utama adalah ucapan La ilaha illallah, dan yang paling rendah adalah menyingkirkan gangguan dari jalan. Dan malu adalah salah satu cabang iman."</div>
+      <span class="sumber">— HR. Muslim no. 35</span>
+    </div>
+  </div>
+
+  <!-- HIKMAH -->
+  <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+    <h2>💡 H. Hikmah Thaharah bagi Kehidupan</h2>
+    <ul class="styled-list">
+      <li><strong>Mencegah Penyakit:</strong> Praktik thaharah terbukti mengurangi risiko penyakit kulit, pencernaan, dan saluran kemih.</li>
+      <li><strong>Membentuk Disiplin:</strong> Wudhu 5 kali sehari melatih kedisiplinan dan manajemen waktu.</li>
+      <li><strong>Menjaga Martabat:</strong> Tubuh yang bersih meningkatkan rasa percaya diri dan dihargai orang lain.</li>
+      <li><strong>Mendekatkan Diri pada Allah:</strong> Thaharah adalah syarat sah shalat — ibadah utama seorang muslim.</li>
+      <li><strong>Menjaga Lingkungan:</strong> Kesadaran thaharah melahirkan kepedulian terhadap kelestarian alam.</li>
+      <li><strong>Membangun Peradaban Sehat:</strong> Masyarakat yang bersih adalah masyarakat yang beradab dan maju.</li>
+    </ul>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 2</h2>
+    <ul class="styled-list">
+      <li>Thaharah adalah bersih/suci dari hadats dan najis, merupakan separuh dari iman.</li>
+      <li>Air mutlaq (suci mensucikan) adalah media utama thaharah.</li>
+      <li>Wudhu memiliki manfaat kesehatan: kebersihan kulit, pernapasan, mulut, dan ketenangan pikiran.</li>
+      <li>Mandi wajib membersihkan seluruh tubuh dan mencegah penyakit kulit.</li>
+      <li>Tayammum adalah keringanan (rukhsah) saat tidak ada air atau sakit.</li>
+      <li>Istinja dengan air lebih higienis dan mencegah infeksi.</li>
+      <li>Kebersihan lingkungan adalah bagian dari iman dan tanggung jawab khalifah.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 2, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-2.html" class="btn btn-primary">Mulai Uji Formatif 2 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="1.html" class="btn btn-secondary">← Bab 1</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="3.html" class="btn btn-primary">Bab 3: Pola Makan Sehat →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

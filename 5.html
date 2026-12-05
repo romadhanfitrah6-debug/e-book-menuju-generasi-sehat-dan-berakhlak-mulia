@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 5 - Olahraga dan Kebugaran Jasmani</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🏃'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🏃 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-5.html">📝 Uji Formatif</a>
+      <a href="6.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 5</span>
+  <h1>Olahraga dan Kebugaran Jasmani</h1>
+  <p>Membangun tubuh yang kuat sesuai tuntunan Rasulullah SAW, mengenal olahraga sunnah, dan menjaga kebugaran harian untuk mendukung ibadah dan prestasi.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- PENGERTIAN -->
+  <div class="section">
+    <h2>💪 A. Tubuh yang Kuat dalam Islam</h2>
+    <p>Islam sangat menganjurkan umatnya untuk memiliki fisik yang kuat dan sehat. Tubuh yang bugar bukan hanya untuk tujuan duniawi, melainkan agar kita lebih bersemangat dalam beribadah, menuntut ilmu, dan berbuat kebaikan.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ</div>
+      <div class="terjemah">"Mukmin yang kuat lebih baik dan lebih dicintai oleh Allah daripada mukmin yang lemah."</div>
+      <span class="sumber">— HR. Muslim no. 2664</span>
+    </div>
+    <p>Hadis ini menegaskan bahwa kekuatan fisik adalah aset berharga dalam Islam, selama digunakan untuk tujuan yang diridhai Allah SWT.</p>
+  </div>
+
+  <!-- OLAHRAGA SUNNAH -->
+  <div class="section">
+    <h2>🎯 B. Olahraga Sunnah Rasulullah SAW</h2>
+    <p>Rasulullah SAW secara khusus merekomendasikan beberapa jenis olahraga yang tidak hanya melatih fisik, tetapi juga memiliki nilai strategis dan ketahanan mental.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">عَلِّمُوا أَوْلَادَكُمُ السِّبَاحَةَ وَالرِّمَايَةَ</div>
+      <div class="terjemah">"Ajarkanlah anak-anak kalian berenang dan memanah."</div>
+      <span class="sumber">— HR. Muslim no. 1917</span>
+    </div>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🏹</div>
+        <h4>1. Memanah</h4>
+        <p>Melatih fokus, ketenangan pikiran, koordinasi mata-tangan, dan kesabaran. Sangat baik untuk kesehatan mental dan konsentrasi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏊</div>
+        <h4>2. Berenang</h4>
+        <p>Melatih hampir seluruh otot tubuh, meningkatkan kapasitas paru-paru, dan sangat baik untuk kesehatan jantung serta sendi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🐎</div>
+        <h4>3. Berkuda</h4>
+        <p>Melatih keseimbangan, kekuatan otot inti (core), keberanian, dan kemampuan mengendalikan diri serta makhluk lain.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏃</div>
+        <h4>4. Berlari & Jalan Kaki</h4>
+        <p>Rasulullah SAW dikenal memiliki tubuh yang atletis dan suka berjalan cepat. Berlari melatih kardiovaskular dan stamina.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANFAAT OLAHRAGA -->
+  <div class="section">
+    <h2>❤️ C. Manfaat Olahraga bagi Kesehatan</h2>
+    <p>Olahraga secara rutin memberikan manfaat luar biasa bagi tubuh dan pikiran, yang sejalan dengan prinsip menjaga amanah tubuh dari Allah.</p>
+    
+    <h3>Manfaat Fisik:</h3>
+    <ul class="styled-list">
+      <li>Memperkuat otot, tulang, dan persendian.</li>
+      <li>Melancarkan peredaran darah dan meningkatkan kesehatan jantung.</li>
+      <li>Meningkatkan sistem kekebalan tubuh (imunitas).</li>
+      <li>Menjaga berat badan ideal dan mencegah obesitas.</li>
+    </ul>
+    
+    <h3>Manfaat Mental & Psikologis:</h3>
+    <ul class="styled-list">
+      <li>Melepaskan hormon <strong>endorfin</strong> yang membuat perasaan lebih bahagia dan mengurangi stres.</li>
+      <li>Meningkatkan kualitas tidur di malam hari.</li>
+      <li>Melatih kedisiplinan, sportivitas, dan kerja sama tim.</li>
+      <li>Meningkatkan kepercayaan diri dan ketahanan mental.</li>
+    </ul>
+  </div>
+
+  <!-- ADAB OLAHRAGA -->
+  <div class="section">
+    <h2>🕌 D. Adab dan Etika Berolahraga dalam Islam</h2>
+    <p>Sebagai seorang muslim, segala aktivitas termasuk olahraga harus terikat dengan adab syariat agar bernilai ibadah dan membawa berkah.</p>
+    
+    <ul class="styled-list">
+      <li><strong>Menjaga Niat:</strong> Niatkan olahraga untuk menjaga kesehatan agar kuat beribadah kepada Allah.</li>
+      <li><strong>Menutup Aurat:</strong> Menggunakan pakaian olahraga yang sopan, longgar, dan tidak membentuk lekuk tubuh.</li>
+      <li><strong>Tidak Meninggalkan Shalat:</strong> Jadwal olahraga tidak boleh berbenturan dengan waktu shalat wajib.</li>
+      <li><strong>Fair Play (Sportivitas):</strong> Jujur, tidak curang, menghormati lawan, dan menerima kekalahan dengan lapang dada.</li>
+      <li><strong>Menjaga Lisan:</strong> Tidak boleh ada unsur ejekan, bullying, atau kata-kata kotor saat bermain.</li>
+      <li><strong>Keamanan:</strong> Melakukan pemanasan (stretching) untuk mencegah cedera, dan tidak melakukan olahraga di tempat yang membahayakan.</li>
+    </ul>
+  </div>
+
+  <!-- BAHAYA SEDENTER -->
+  <div class="section" style="border-left-color: #ef4444;">
+    <h2 style="color: #ef4444;">⚠️ E. Bahaya Gaya Hidup Sedenter (Kurang Gerak)</h2>
+    <p><strong>Gaya hidup sedenter</strong> adalah kondisi di mana seseorang terlalu banyak duduk atau berbaring dan sangat kurang melakukan aktivitas fisik. Di era digital ini, banyak pelajar yang terjebak dalam gaya hidup ini karena terlalu lama bermain gadget atau belajar tanpa istirahat gerak.</p>
+    
+    <h3>Dampak Negatif Gaya Hidup Sedenter:</h3>
+    <div class="info-grid">
+      <div class="info-card" style="border-top-color: #ef4444;">
+        <div class="icon">🪑</div>
+        <h4>Gangguan Postur</h4>
+        <p>Duduk terlalu lama menyebabkan sakit punggung, leher kaku, dan postur tubuh bungkuk.</p>
+      </div>
+      <div class="info-card" style="border-top-color: #ef4444;">
+        <div class="icon">⚖️</div>
+        <h4>Obesitas</h4>
+        <p>Kalori yang masuk tidak dibakar, menumpuk menjadi lemak dan memicu berbagai penyakit degeneratif.</p>
+      </div>
+      <div class="info-card" style="border-top-color: #ef4444;">
+        <div class="icon">🧠</div>
+        <h4>Penurunan Kognitif</h4>
+        <p>Kurang gerak mengurangi aliran darah ke otak, membuat sulit konsentrasi dan cepat lelah saat belajar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUTINITAS HARIAN -->
+  <div class="section">
+    <h2>📅 F. Rutinitas Kebugaran Harian untuk Pelajar</h2>
+    <p>Tidak perlu langsung berolahraga berat. Mulailah dengan kebiasaan kecil yang konsisten setiap hari:</p>
+    <ul class="styled-list">
+      <li><strong>Pagi Hari:</strong> Lakukan peregangan (stretching) ringan selama 5-10 menit setelah bangun tidur.</li>
+      <li><strong>Saat di Sekolah:</strong> Manfaatkan jam istirahat untuk berjalan kaki, jangan hanya duduk di kelas.</li>
+      <li><strong>Sore Hari:</strong> Luangkan 30 menit untuk bersepeda, jogging, atau bermain bola bersama teman.</li>
+      <li><strong>Saat Belajar:</strong> Terapkan aturan <em>20-20-20</em>: Setiap 20 menit menatap layar/buku, lihatlah objek sejauh 20 kaki (6 meter) selama 20 detik, dan lakukan peregangan leher.</li>
+    </ul>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 5</h2>
+    <ul class="styled-list">
+      <li>Mukmin yang kuat lebih dicintai Allah daripada mukmin yang lemah.</li>
+      <li>Olahraga sunnah utama: Memanah, berenang, dan berkuda.</li>
+      <li>Olahraga bermanfaat untuk kesehatan fisik (jantung, otot, imun) dan mental (endorfin, anti-stres).</li>
+      <li>Adab olahraga: niat karena Allah, menutup aurat, tidak meninggalkan shalat, dan sportivitas.</li>
+      <li>Gaya hidup sedenter (kurang gerak) berbahaya bagi postur, berat badan, dan konsentrasi belajar.</li>
+      <li>Pelajar disarankan melakukan peregangan dan aktivitas fisik ringan setiap hari.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 5, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-5.html" class="btn btn-primary">Mulai Uji Formatif 5 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="4.html" class="btn btn-secondary">← Bab 4</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="6.html" class="btn btn-primary">Bab 6: Pencegahan Penyakit Menular →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

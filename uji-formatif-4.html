@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Formatif 4 - Kesehatan Mental dan Spiritual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; min-height: 100vh; }
+  
+  header {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    color: white; padding: 3rem 2rem; text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .hero p { font-size: 1.1rem; opacity: 0.95; }
+  
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  
+  .info-box {
+    background: white; padding: 1.5rem; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2rem;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    text-align: center;
+  }
+  .info-item .num { font-size: 2rem; font-weight: bold; color: #f59e0b; }
+  .info-item .label { color: #64748b; font-size: 0.9rem; }
+  
+  .soal {
+    background: white; padding: 2rem; margin-bottom: 1.5rem;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #f59e0b;
+    transition: 0.3s;
+  }
+  .soal:hover { transform: translateX(5px); }
+  .soal-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .soal-num {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; flex-shrink: 0;
+  }
+  .soal-text { font-size: 1.05rem; font-weight: 600; color: #1e293b; }
+  
+  .pilihan { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+  .pilihan label {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: #f8fafc; padding: 0.9rem 1.2rem;
+    border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: 0.2s;
+  }
+  .pilihan label:hover { background: #fef3c7; border-color: #fbbf24; }
+  .pilihan input[type="radio"] {
+    width: 20px; height: 20px; accent-color: #f59e0b; cursor: pointer;
+  }
+  
+  .btn-container { text-align: center; margin: 2rem 0; }
+  .btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  }
+  .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); }
+  .btn-back {
+    background: white; color: #f59e0b; border: 2px solid #f59e0b;
+    margin-right: 1rem;
+  }
+  .btn-back:hover { background: #f59e0b; color: white; }
+  
+  .hasil {
+    display: none; background: white; padding: 2.5rem;
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 2rem 0; text-align: center;
+  }
+  .hasil.show { display: block; animation: fadeIn 0.5s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hasil h2 { color: #0f766e; font-size: 2rem; margin-bottom: 1rem; }
+  .skor {
+    font-size: 4rem; font-weight: bold; margin: 1rem 0;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .predikat {
+    display: inline-block; padding: 0.5rem 1.5rem;
+    border-radius: 50px; font-weight: bold; margin: 1rem 0;
+    font-size: 1.2rem;
+  }
+  .predikat.sangat-baik { background: #dcfce7; color: #166534; }
+  .predikat.baik { background: #dbeafe; color: #1e40af; }
+  .predikat.cukup { background: #fef3c7; color: #92400e; }
+  .predikat.perlu-belajar { background: #fee2e2; color: #991b1b; }
+  
+  .pembahasan { display: none; margin-top: 2rem; }
+  .pembahasan.show { display: block; }
+  .pembahasan-item {
+    background: white; padding: 1.5rem; margin-bottom: 1rem;
+    border-radius: 10px; border-left: 5px solid #0d9488;
+  }
+  .pembahasan-item.benar { border-left-color: #10b981; background: #f0fdf4; }
+  .pembahasan-item.salah { border-left-color: #ef4444; background: #fef2f2; }
+  .pembahasan-item h4 { margin-bottom: 0.5rem; }
+  .pembahasan-item .status {
+    display: inline-block; padding: 0.2rem 0.8rem;
+    border-radius: 50px; font-size: 0.85rem; font-weight: bold;
+    margin-left: 0.5rem;
+  }
+  .status.benar { background: #10b981; color: white; }
+  .status.salah { background: #ef4444; color: white; }
+  
+  footer {
+    background: #d97706; color: white;
+    padding: 2rem; text-align: center; margin-top: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.8rem; }
+    .soal { padding: 1.2rem; }
+    .skor { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">📝 Uji Formatif 4</div>
+    <nav class="nav-links">
+      <a href="4.html">← Kembali ke Materi</a>
+      <a href="index.html">🏠 Beranda</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 4</span>
+  <h1>Uji Formatif</h1>
+  <p>Kesehatan Mental dan Spiritual</p>
+</section>
+
+<div class="container">
+
+  <div class="info-box">
+    <div class="info-item">
+      <div class="num">10</div>
+      <div class="label">Jumlah Soal</div>
+    </div>
+    <div class="info-item">
+      <div class="num">20</div>
+      <div class="label">Menit</div>
+    </div>
+    <div class="info-item">
+      <div class="num">100</div>
+      <div class="label">Nilai Maksimal</div>
+    </div>
+  </div>
+
+  <form id="quizForm">
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">1</div>
+        <div class="soal-text">Dalam Islam, kondisi hati yang bersih, selamat dari penyakit iri dan dengki, serta menjadi syarat keselamatan di hari kiamat disebut...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q1" value="a"> a. Qalbun Salim</label>
+        <label><input type="radio" name="q1" value="b"> b. Nafs Ammarah</label>
+        <label><input type="radio" name="q1" value="c"> c. Nafs Mutmainnah</label>
+        <label><input type="radio" name="q1" value="d"> d. Qalbun Maridh</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">2</div>
+        <div class="soal-text">Tingkatan jiwa yang selalu menyuruh pada keburukan dan hawa nafsu disebut...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q2" value="a"> a. Nafs Lawwamah</label>
+        <label><input type="radio" name="q2" value="b"> b. Nafs Mutmainnah</label>
+        <label><input type="radio" name="q2" value="c"> c. Nafs Ammarah</label>
+        <label><input type="radio" name="q2" value="d"> d. Nafs Radhiah</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">3</div>
+        <div class="soal-text">Ayat "Ala bi dzikrillahi tatmainnul qulub" yang menjelaskan bahwa hati menjadi tenteram dengan mengingat Allah terdapat dalam surat...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q3" value="a"> a. Al-Baqarah: 152</label>
+        <label><input type="radio" name="q3" value="b"> b. Ar-Ra'd: 28</label>
+        <label><input type="radio" name="q3" value="c"> c. Al-Hujurat: 12</label>
+        <label><input type="radio" name="q3" value="d"> d. Asy-Syu'ara: 89</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">4</div>
+        <div class="soal-text">Berikut adalah langkah praktis meredam amarah yang diajarkan Rasulullah SAW, <u>kecuali</u>...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q4" value="a"> a. Mengubah posisi (berdiri ke duduk, atau duduk ke berbaring)</label>
+        <label><input type="radio" name="q4" value="b"> b. Berwudhu dengan air dingin</label>
+        <label><input type="radio" name="q4" value="c"> c. Membaca ta'awwudz (A'udzu billahi minasy syaithanir rajim)</label>
+        <label><input type="radio" name="q4" value="d"> d. Membalas dengan suara yang lebih keras</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">5</div>
+        <div class="soal-text">Husnuzan kepada Allah artinya...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q5" value="a"> a. Yakin bahwa setiap ujian dari Allah pasti ada hikmahnya</label>
+        <label><input type="radio" name="q5" value="b"> b. Merasa Allah tidak adil dalam memberikan ujian</label>
+        <label><input type="radio" name="q5" value="c"> c. Menyalahkan takdir atas kegagalan diri sendiri</label>
+        <label><input type="radio" name="q5" value="d"> d. Berharap ujian datang terus menerus</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">6</div>
+        <div class="soal-text">Shalat khusyuk dalam psikologi modern sangat mirip dengan teknik...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q6" value="a"> a. Hypnotherapy</label>
+        <label><input type="radio" name="q6" value="b"> b. Mindfulness (kesadaran penuh)</label>
+        <label><input type="radio" name="q6" value="c"> c. Cognitive Behavioral Therapy</label>
+        <label><input type="radio" name="q6" value="d"> d. Psikoanalisis</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">7</div>
+        <div class="soal-text">Larangan mencari-cari kesalahan orang lain (tajassus) dan berburuk sangka terdapat dalam surat...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q7" value="a"> a. Al-Hujurat: 12</label>
+        <label><input type="radio" name="q7" value="b"> b. Al-Maidah: 3</label>
+        <label><input type="radio" name="q7" value="c"> c. An-Nisa: 135</label>
+        <label><input type="radio" name="q7" value="d"> d. Al-Isra: 36</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">8</div>
+        <div class="soal-text">Posisi tidur yang dianjurkan oleh Rasulullah SAW untuk kesehatan jantung dan pencernaan adalah...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q8" value="a"> a. Tengkurap</label>
+        <label><input type="radio" name="q8" value="b"> b. Miring ke kiri</label>
+        <label><input type="radio" name="q8" value="c"> c. Miring ke kanan</label>
+        <label><input type="radio" name="q8" value="d"> d. Telentang lurus</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">9</div>
+        <div class="soal-text">Bacaan "La hawla wa la quwwata illa billah" sangat baik untuk meredakan...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q9" value="a"> a. Rasa lapar</label>
+        <label><input type="radio" name="q9" value="b"> b. Rasa cemas akan masa depan dengan menyerahkan urusan pada Allah</label>
+        <label><input type="radio" name="q9" value="c"> c. Rasa kantuk</label>
+        <label><input type="radio" name="q9" value="d"> d. Rasa bosan</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">10</div>
+        <div class="soal-text">Puncak kesehatan mental spiritual dalam Islam adalah tercapainya...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q10" value="a"> a. Nafs Ammarah</label>
+        <label><input type="radio" name="q10" value="b"> b. Nafs Lawwamah</label>
+        <label><input type="radio" name="q10" value="c"> c. Nafs Mutmainnah</label>
+        <label><input type="radio" name="q10" value="d"> d. Qalbun Maridh</label>
+      </div>
+    </div>
+
+    <div class="btn-container">
+      <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ Submit Jawaban</button>
+    </div>
+  </form>
+
+  <div class="hasil" id="hasil">
+    <h2>🎉 Hasil Uji Formatif Anda</h2>
+    <div class="skor" id="skorAkhir">0</div>
+    <div>Nilai Anda dari 100</div>
+    <div class="predikat" id="predikat">-</div>
+    <p id="pesanHasil" style="margin-top: 1rem; color: #64748b;"></p>
+    <div class="btn-container" style="margin-top: 2rem;">
+      <button type="button" class="btn btn-back" onclick="togglePembahasan()">📖 Lihat Pembahasan</button>
+      <a href="4.html" class="btn btn-submit">🔁 Ulangi Materi</a>
+    </div>
+  </div>
+
+  <div class="pembahasan" id="pembahasan"></div>
+
+  <div class="btn-container">
+    <a href="4.html" class="btn btn-back">← Kembali ke Materi</a>
+    <a href="index.html" class="btn btn-submit">🏠 Ke Beranda</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Uji Formatif Bab 4</p>
+</footer>
+
+<script>
+  const kunciJawaban = {
+    q1: { jawaban: 'a', pembahasan: 'Qalbun Salim adalah hati yang bersih dan selamat, disebutkan dalam QS. Asy-Syu\'ara: 88-89.' },
+    q2: { jawaban: 'c', pembahasan: 'Nafs Ammarah bissu\' adalah jiwa yang selalu menyuruh pada keburukan (QS. Yusuf: 53).' },
+    q3: { jawaban: 'b', pembahasan: 'Ayat tentang ketenangan hati melalui dzikir terdapat dalam QS. Ar-Ra\'d ayat 28.' },
+    q4: { jawaban: 'd', pembahasan: 'Membalas dengan suara keras hanya akan menambah amarah. Nabi menyarankan diam, wudhu, dan mengubah posisi.' },
+    q5: { jawaban: 'a', pembahasan: 'Husnuzan kepada Allah berarti yakin bahwa semua takdir-Nya, termasuk ujian, pasti mengandung hikmah dan kebaikan.' },
+    q6: { jawaban: 'b', pembahasan: 'Shalat khusyuk melatih fokus penuh pada Allah, mirip dengan teknik mindfulness dalam psikologi modern.' },
+    q7: { jawaban: 'a', pembahasan: 'Larangan tajassus (mencari kesalahan) dan su\'uzan (buruk sangka) ada di QS. Al-Hujurat ayat 12.' },
+    q8: { jawaban: 'c', pembahasan: 'Tidur miring ke kanan adalah sunnah Nabi yang terbukti baik untuk kesehatan jantung dan pencernaan.' },
+    q9: { jawaban: 'b', pembahasan: 'La hawla wa la quwwata illa billah berarti tiada daya dan kekuatan kecuali dari Allah, meredakan kecemasan akan masa depan.' },
+    q10: { jawaban: 'c', pembahasan: 'Nafs Mutmainnah adalah jiwa yang tenang dan tenteram, merupakan puncak kesehatan mental spiritual (QS. Al-Fajr: 27).' }
+  };
+
+  function submitQuiz() {
+    let benar = 0;
+    let total = Object.keys(kunciJawaban).length;
+    let pembahasanHTML = '<h2 style="color: #0f766e; margin-bottom: 1.5rem;">📖 Pembahasan Lengkap</h2>';
+    
+    for (let i = 1; i <= total; i++) {
+      const name = 'q' + i;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const userAnswer = selected ? selected.value : '-';
+      const correct = kunciJawaban[name].jawaban;
+      const isCorrect = userAnswer === correct;
+      
+      if (isCorrect) benar++;
+      
+      pembahasanHTML += `
+        <div class="pembahasan-item ${isCorrect ? 'benar' : 'salah'}">
+          <h4>Soal ${i} <span class="status ${isCorrect ? 'benar' : 'salah'}">${isCorrect ? '✓ BENAR' : '✗ SALAH'}</span></h4>
+          <p><strong>Jawaban Anda:</strong> ${userAnswer.toUpperCase()} | <strong>Jawaban Benar:</strong> ${correct.toUpperCase()}</p>
+          <p style="margin-top: 0.5rem;"><strong>💡 Pembahasan:</strong> ${kunciJawaban[name].pembahasan}</p>
+        </div>
+      `;
+    }
+    
+    const nilai = Math.round((benar / total) * 100);
+    document.getElementById('skorAkhir').textContent = nilai;
+    
+    let predikat = '', pesan = '', kelas = '';
+    if (nilai >= 85) { predikat = '🌟 SANGAT BAIK'; pesan = 'Masya Allah! Jiwa dan pemahaman Anda sangat sehat. Lanjutkan!'; kelas = 'sangat-baik'; }
+    else if (nilai >= 70) { predikat = '👍 BAIK'; pesan = 'Alhamdulillah, pemahaman Anda sudah baik. Terus jaga kesehatan mental!'; kelas = 'baik'; }
+    else if (nilai >= 55) { predikat = '📚 CUKUP'; pesan = 'Cukup baik, namun perlu mengulang materi tentang nafs dan dzikir.'; kelas = 'cukup'; }
+    else { predikat = '📖 PERLU BELAJAR LAGI'; pesan = 'Jangan menyerah! Silakan baca ulang materi dan coba lagi.'; kelas = 'perlu-belajar'; }
+    
+    const predikatEl = document.getElementById('predikat');
+    predikatEl.textContent = predikat;
+    predikatEl.className = 'predikat ' + kelas;
+    document.getElementById('pesanHasil').textContent = pesan;
+    
+    document.getElementById('pembahasan').innerHTML = pembahasanHTML;
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('hasil').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  function togglePembahasan() {
+    const p = document.getElementById('pembahasan');
+    p.classList.toggle('show');
+    if (p.classList.contains('show')) {
+      p.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>

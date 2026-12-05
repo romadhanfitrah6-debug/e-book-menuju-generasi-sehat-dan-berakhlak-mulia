@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 6 - Pencegahan Penyakit Menular</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🦠'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .table-container { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+  th { background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 1rem; text-align: left; }
+  td { padding: 0.9rem 1rem; border-bottom: 1px solid #e2e8f0; }
+  tr:hover { background: #f0fdfa; }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🦠 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-6.html">📝 Uji Formatif</a>
+      <a href="7.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 6</span>
+  <h1>Pencegahan Penyakit Menular</h1>
+  <p>Memahami epidemiologi dasar, rantai penularan, pentingnya vaksinasi, dan protokol kesehatan untuk melindungi diri dan lingkungan madrasah.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- PENGERTIAN -->
+  <div class="section">
+    <h2>🦠 A. Pengertian Penyakit Menular</h2>
+    <p><strong>Penyakit menular</strong> (infeksius) adalah penyakit yang disebabkan oleh organisme patogen (seperti virus, bakteri, jamur, atau parasit) yang dapat berpindah dari satu orang ke orang lain, baik secara langsung maupun tidak langsung.</p>
+    <p>Berbeda dengan penyakit tidak menular (seperti diabetes atau hipertensi) yang disebabkan oleh faktor gaya hidup dan genetik, penyakit menular memiliki <strong>agen penyebab spesifik</strong> dan <strong>mode penularan</strong> yang dapat dipelajari dan dicegah.</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🔬</div>
+        <h4>Virus</h4>
+        <p>Organisme mikroskopis yang membutuhkan sel inang untuk berkembang biak. Contoh: influenza, COVID-19, cacar air.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧫</div>
+        <h4>Bakteri</h4>
+        <p>Mikroorganisme sel tunggal. Beberapa bermanfaat, beberapa patogen. Contoh: TBC, tifus, infeksi tenggorokan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🍄</div>
+        <h4>Jamur</h4>
+        <p>Menyebabkan infeksi kulit dan kuku. Contoh: panu, kadas, kurap.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🪱</div>
+        <h4>Parasit</h4>
+        <p>Organisme yang hidup dan merugikan inangnya. Contoh: cacingan, malaria (nyamuk).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANTAI PENULARAN -->
+  <div class="section">
+    <h2>🔗 B. Rantai Penularan (Epidemiologi Dasar)</h2>
+    <p>Penyakit menular menyebar melalui <strong>rantai penularan</strong> yang terdiri dari 6 mata rantai. Memutus satu mata rantai saja sudah cukup untuk menghentikan penyebaran penyakit.</p>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Mata Rantai</th>
+            <th>Penjelasan</th>
+            <th>Contoh Upaya Pemutusan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Agen Patogen</strong></td>
+            <td>Organisme penyebab penyakit (virus/bakteri)</td>
+            <td>Vaksinasi, pengobatan</td>
+          </tr>
+          <tr>
+            <td><strong>2. Reservoir</strong></td>
+            <td>Tempat patogen hidup dan berkembang biak</td>
+            <td>Sanitasi lingkungan, kebersihan</td>
+          </tr>
+          <tr>
+            <td><strong>3. Portal Keluar</strong></td>
+            <td>Cara patogen keluar dari inang (mulut, hidung, kulit)</td>
+            <td>Menutup mulut saat bersin/batuk</td>
+          </tr>
+          <tr>
+            <td><strong>4. Mode Penularan</strong></td>
+            <td>Cara patogen berpindah (udara, kontak, makanan)</td>
+            <td>Masker, cuci tangan, jarak fisik</td>
+          </tr>
+          <tr>
+            <td><strong>5. Portal Masuk</strong></td>
+            <td>Cara patogen masuk ke inang baru</td>
+            <td>Masker, hindari menyentuh wajah</td>
+          </tr>
+          <tr>
+            <td><strong>6. Inang Rentan</strong></td>
+            <td>Orang yang mudah terinfeksi</td>
+            <td>Vaksinasi, pola hidup sehat, imunisasi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JENIS PENYAKIT -->
+  <div class="section">
+    <h2>🤒 C. Jenis-Jenis Penyakit Menular Umum di Madrasah</h2>
+    <p>Lingkungan madrasah yang padat merupakan tempat potensial penyebaran penyakit. Berikut beberapa penyakit menular yang umum terjadi di lingkungan sekolah:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🤧</div>
+        <h4>Influenza & ISPA</h4>
+        <p>Infeksi Saluran Pernapasan Akut. Menular melalui droplet (percikan ludah) saat batuk/bersin.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🤢</div>
+        <h4>Diare & Tifus</h4>
+        <p>Menular melalui makanan/minuman yang terkontaminasi (fecal-oral). Dicegah dengan cuci tangan dan makanan bersih.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">👁️</div>
+        <h4>Konjungtivitis (Sakit Mata)</h4>
+        <p>Infeksi mata yang sangat menular melalui kontak langsung atau benda yang terkontaminasi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🦟</div>
+        <h4>Demam Berdarah (DBD)</h4>
+        <p>Ditularkan melalui gigitan nyamuk Aedes aegypti. Dicegah dengan 3M Plus (Menguras, Menutup, Mendaur ulang).</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🫁</div>
+        <h4>Tuberkulosis (TBC)</h4>
+        <p>Menular melalui udara dari penderita TBC aktif. Gejalanya: batuk >2 minggu, demam, keringat malam.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🤕</div>
+        <h4>Cacar Air (Varisela)</h4>
+        <p>Virus yang sangat menular melalui udara dan kontak langsung. Dapat dicegah dengan vaksinasi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENCEGAHAN -->
+  <div class="section">
+    <h2>🛡️ D. Upaya Pencegahan Penyakit Menular</h2>
+    <p>Dalam epidemiologi, pencegahan penyakit dibagi menjadi tiga tingkat. Islam juga mengajarkan prinsip pencegahan yang selaras dengan konsep medis modern.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">لَا ضَرَرَ وَلَا ضِرَارَ</div>
+      <div class="terjemah">"Tidak boleh membahayakan diri sendiri dan tidak boleh membahayakan orang lain."</div>
+      <span class="sumber">— HR. Ibnu Majah no. 2341 (Kaidah Fiqih)</span>
+    </div>
+    
+    <h3>Tiga Tingkat Pencegahan:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🟢</div>
+        <h4>1. Pencegahan Primer</h4>
+        <p>Mencegah penyakit sebelum terjadi. Contoh: vaksinasi, cuci tangan, makan bergizi, olahraga, tidur cukup.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🟡</div>
+        <h4>2. Pencegahan Sekunder</h4>
+        <p>Mendeteksi dan mengobati penyakit sejak dini. Contoh: skrining kesehatan, pemeriksaan rutin, pengobatan cepat.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🔴</div>
+        <h4>3. Pencegahan Tersier</h4>
+        <p>Mencegah komplikasi dan kecacatan setelah sakit. Contoh: rehabilitasi, terapi lanjutan, dukungan psikososial.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VAKSINASI -->
+  <div class="section">
+    <h2>💉 E. Pentingnya Vaksinasi dalam Islam dan Sains</h2>
+    <p><strong>Vaksinasi</strong> adalah pemberian antigen (virus/bakteri yang dilemahkan) untuk merangsang sistem imun tubuh membentuk kekebalan terhadap penyakit tertentu. Vaksinasi telah menyelamatkan jutaan nyawa di seluruh dunia.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ</div>
+      <div class="terjemah">"Dan janganlah kamu menjatuhkan dirimu sendiri ke dalam kebinasaan."</div>
+      <span class="sumber">— QS. Al-Baqarah [2]: 195</span>
+    </div>
+    
+    <p>Ayat ini menjadi dalil kuat bahwa <strong>menjaga diri dari penyakit melalui vaksinasi adalah bentuk ikhtiar</strong> yang diperintahkan Islam. Para ulama kontemporer telah mengeluarkan fatwa bahwa vaksinasi hukumnya <strong>mubah bahkan dianjurkan (mandub)</strong> untuk kemaslahatan umat.</p>
+    
+    <h3>Manfaat Vaksinasi:</h3>
+    <ul class="styled-list">
+      <li><strong>Imunitas Individu:</strong> Tubuh kebal terhadap penyakit tertentu tanpa harus sakit terlebih dahulu.</li>
+      <li><strong>Imunitas Kelompok (Herd Immunity):</strong> Ketika sebagian besar populasi divaksinasi, rantai penularan terputus, melindungi yang tidak bisa divaksin (bayi, lansia).</li>
+      <li><strong>Eradikasi Penyakit:</strong> Vaksinasi berhasil memberantas cacar (smallpox) pada 1980 dan mendekati eradikasi polio.</li>
+      <li><strong>Mengurangi Beban Ekonomi:</strong> Mencegah penyakit lebih murah daripada mengobati.</li>
+    </ul>
+  </div>
+
+  <!-- PROTOKOL KESEHATAN -->
+  <div class="section">
+    <h2>🏫 F. Protokol Kesehatan di Lingkungan Madrasah</h2>
+    <p>Madrasah sebagai tempat berkumpulnya banyak siswa memerlukan protokol kesehatan yang ketat untuk mencegah wabah. Berikut adalah langkah-langkah yang harus diterapkan:</p>
+    
+    <h3>Protokol Harian:</h3>
+    <ul class="styled-list">
+      <li><strong>Cuci Tangan dengan Sabun:</strong> Minimal 20 detik, terutama sebelum makan, setelah dari toilet, dan setelah beraktivitas di luar.</li>
+      <li><strong>Etika Batuk/Bersin:</strong> Tutup mulut dan hidung dengan tisu atau lengan bagian dalam (bukan telapak tangan).</li>
+      <li><strong>Ventilasi Ruangan:</strong> Buka jendela kelas agar sirkulasi udara lancar dan mengurangi konsentrasi patogen di udara.</li>
+      <li><strong>Kebersihan Lingkungan:</strong> Rutin membersihkan permukaan yang sering disentuh (meja, gagang pintu, saklar lampu).</li>
+      <li><strong>Tidak Berbagi Peralatan Pribadi:</strong> Seperti botol minum, alat makan, handuk, dan alat tulis.</li>
+    </ul>
+    
+    <h3>Saat Ada Siswa Sakit:</h3>
+    <ul class="styled-list">
+      <li>Siswa yang menunjukkan gejala penyakit menular (demam, batuk, diare) disarankan istirahat di rumah.</li>
+      <li>Tidak memaksa masuk sekolah agar tidak menularkan ke teman-teman.</li>
+      <li>Melapor ke guru atau UKS untuk penanganan awal.</li>
+    </ul>
+  </div>
+
+  <!-- PERAN SISWA -->
+  <div class="section">
+    <h2>👨‍🎓 G. Peran Siswa dalam Pencegahan Penyakit</h2>
+    <p>Setiap siswa madrasah memiliki tanggung jawab sebagai <strong>agen perubahan kesehatan</strong> di lingkungan keluarganya dan masyarakat. Berikut peran yang dapat dilakukan:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🏠</div>
+        <h4>Di Rumah</h4>
+        <p>Mengingatkan keluarga untuk hidup bersih, menjaga kebersihan rumah, dan mengikuti jadwal imunisasi adik-adik.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏫</div>
+        <h4>Di Madrasah</h4>
+        <p>Menjadi teladan penerapan protokol kesehatan, mengingatkan teman yang batuk tanpa menutup mulut, dan menjaga kebersihan kelas.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">📱</div>
+        <h4>Di Masyarakat</h4>
+        <p>Menyebarkan informasi kesehatan yang benar (bukan hoaks) melalui media sosial, dan mengajak lingkungan sekitar untuk hidup sehat.</p>
+      </div>
+    </div>
+    
+    <div class="hadis-box">
+      <div class="arabic">مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ، وَذَلِكَ أَضْعَفُ الْإِيمَانِ</div>
+      <div class="terjemah">"Barangsiapa di antara kalian melihat kemungkaran, maka ubahlah dengan tangannya. Jika tidak mampu, maka dengan lisannya. Jika tidak mampu, maka dengan hatinya. Dan yang demikian itu adalah selemah-lemah iman."</div>
+      <span class="sumber">— HR. Muslim no. 49</span>
+    </div>
+    <p>Hadis ini menginspirasi kita untuk <strong>aktif mengingatkan</strong> sesama tentang pentingnya kesehatan, bukan hanya diam melihat teman melakukan perilaku tidak sehat.</p>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 6</h2>
+    <ul class="styled-list">
+      <li>Penyakit menular disebabkan oleh patogen (virus, bakteri, jamur, parasit) yang dapat berpindah antar manusia.</li>
+      <li>Rantai penularan terdiri dari 6 mata rantai; memutus satu saja sudah cukup untuk menghentikan penyebaran.</li>
+      <li>Penyakit umum di madrasah: influenza, diare, TBC, DBD, cacar air, konjungtivitis.</li>
+      <li>Tiga tingkat pencegahan: primer (sebelum sakit), sekunder (deteksi dini), tersier (mencegah komplikasi).</li>
+      <li>Vaksinasi adalah ikhtiar Islami untuk mencegah penyakit dan membentuk imunitas kelompok.</li>
+      <li>Protokol kesehatan di madrasah: cuci tangan, etika batuk, ventilasi, kebersihan lingkungan.</li>
+      <li>Setiap siswa berperan sebagai agen perubahan kesehatan di rumah, madrasah, dan masyarakat.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 6, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-6.html" class="btn btn-primary">Mulai Uji Formatif 6 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="5.html" class="btn btn-secondary">← Bab 5</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="7.html" class="btn btn-primary">Bab 7: P3K →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

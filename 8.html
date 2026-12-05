@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian Tengah Semester - Buku Kesehatan Madrasah</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; min-height: 100vh; }
+  
+  header {
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '📝'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1000px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .info-box {
+    background: white; padding: 2rem; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 2rem;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem;
+    text-align: center;
+  }
+  .info-item .num { font-size: 2.5rem; font-weight: bold; color: #7c3aed; }
+  .info-item .label { color: #64748b; font-size: 0.95rem; }
+  
+  .section-title {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white; padding: 1.2rem 2rem; border-radius: 12px;
+    margin: 2.5rem 0 1.5rem; font-size: 1.5rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  }
+  
+  .soal {
+    background: white; padding: 2rem; margin-bottom: 1.5rem;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #7c3aed;
+    transition: 0.3s;
+  }
+  .soal:hover { transform: translateX(5px); }
+  .soal-header {
+    display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
+  }
+  .soal-num {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white; min-width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; flex-shrink: 0;
+  }
+  .soal-text { font-size: 1.05rem; font-weight: 600; color: #1e293b; }
+  .soal-bab {
+    display: inline-block; background: #ede9fe; color: #5b21b6;
+    padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.75rem;
+    font-weight: bold; margin-left: 0.5rem;
+  }
+  
+  .pilihan { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+  .pilihan label {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: #f8fafc; padding: 0.9rem 1.2rem;
+    border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: 0.2s;
+  }
+  .pilihan label:hover { background: #ede9fe; border-color: #a78bfa; }
+  .pilihan input[type="radio"] {
+    width: 20px; height: 20px; accent-color: #7c3aed; cursor: pointer;
+  }
+  
+  .essai-box {
+    background: white; padding: 2rem; margin-bottom: 1.5rem;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #f59e0b;
+  }
+  .essai-box textarea {
+    width: 100%; min-height: 120px; padding: 1rem;
+    border: 2px solid #e2e8f0; border-radius: 8px;
+    font-family: 'Segoe UI', sans-serif; font-size: 1rem;
+    resize: vertical; margin-top: 1rem;
+    transition: 0.3s;
+  }
+  .essai-box textarea:focus {
+    outline: none; border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  }
+  
+  .btn-container { text-align: center; margin: 2.5rem 0; }
+  .btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+    margin: 0.3rem;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  }
+  .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); }
+  .btn-back {
+    background: white; color: #7c3aed; border: 2px solid #7c3aed;
+  }
+  .btn-back:hover { background: #7c3aed; color: white; }
+  
+  .hasil {
+    display: none; background: white; padding: 2.5rem;
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 2rem 0; text-align: center;
+  }
+  .hasil.show { display: block; animation: fadeIn 0.5s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hasil h2 { color: #5b21b6; font-size: 2rem; margin-bottom: 1rem; }
+  .skor {
+    font-size: 4rem; font-weight: bold; margin: 1rem 0;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .predikat {
+    display: inline-block; padding: 0.5rem 1.5rem;
+    border-radius: 50px; font-weight: bold; margin: 1rem 0;
+    font-size: 1.2rem;
+  }
+  .predikat.sangat-baik { background: #dcfce7; color: #166534; }
+  .predikat.baik { background: #dbeafe; color: #1e40af; }
+  .predikat.cukup { background: #fef3c7; color: #92400e; }
+  .predikat.perlu-belajar { background: #fee2e2; color: #991b1b; }
+  
+  .pembahasan { display: none; margin-top: 2rem; text-align: left; }
+  .pembahasan.show { display: block; }
+  .pembahasan-item {
+    background: white; padding: 1.5rem; margin-bottom: 1rem;
+    border-radius: 10px; border-left: 5px solid #7c3aed;
+  }
+  .pembahasan-item.benar { border-left-color: #10b981; background: #f0fdf4; }
+  .pembahasan-item.salah { border-left-color: #ef4444; background: #fef2f2; }
+  .pembahasan-item h4 { margin-bottom: 0.5rem; }
+  .pembahasan-item .status {
+    display: inline-block; padding: 0.2rem 0.8rem;
+    border-radius: 50px; font-size: 0.85rem; font-weight: bold;
+    margin-left: 0.5rem;
+  }
+  .status.benar { background: #10b981; color: white; }
+  .status.salah { background: #ef4444; color: white; }
+  
+  .kunci-essai {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    padding: 2rem; border-radius: 12px; margin-top: 2rem;
+    border-left: 5px solid #f59e0b;
+  }
+  .kunci-essai h3 { color: #92400e; margin-bottom: 1rem; }
+  .kunci-essai ol { padding-left: 1.5rem; }
+  .kunci-essai li { margin-bottom: 1rem; color: #78350f; }
+  
+  footer {
+    background: #5b21b6; color: white;
+    padding: 2rem; text-align: center; margin-top: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .soal, .essai-box { padding: 1.2rem; }
+    .skor { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">📝 UTS - Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="7.html">← Bab 7</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">EVALUASI TENGAH SEMESTER</span>
+  <h1>Ujian Tengah Semester</h1>
+  <p>Materi: Bab 1 s.d. Bab 7 | 20 Pilihan Ganda + 5 Esai | Waktu: 90 Menit</p>
+</section>
+
+<div class="container">
+
+  <div class="info-box">
+    <div class="info-item">
+      <div class="num">20+5</div>
+      <div class="label">Total Soal</div>
+    </div>
+    <div class="info-item">
+      <div class="num">90</div>
+      <div class="label">Menit</div>
+    </div>
+    <div class="info-item">
+      <div class="num">100</div>
+      <div class="label">Nilai Maksimal</div>
+    </div>
+    <div class="info-item">
+      <div class="num">7</div>
+      <div class="label">Bab Cakupan</div>
+    </div>
+  </div>
+
+  <!-- ==================== PILIHAN GANDA ==================== -->
+  <div class="section-title">📋 Bagian A: Pilihan Ganda (20 Soal)</div>
+
+  <form id="quizForm">
+
+    <!-- SOAL 1 - Bab 1 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">1</div>
+        <div><div class="soal-text">Dua kenikmatan yang sering dilupakan manusia menurut hadis Rasulullah SAW adalah... <span class="soal-bab">Bab 1</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q1" value="a"> a. Harta dan jabatan</label>
+        <label><input type="radio" name="q1" value="b"> b. Kesehatan dan waktu luang</label>
+        <label><input type="radio" name="q1" value="c"> c. Ilmu dan amal</label>
+        <label><input type="radio" name="q1" value="d"> d. Keluarga dan teman</label>
+      </div>
+    </div>
+
+    <!-- SOAL 2 - Bab 1 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">2</div>
+        <div><div class="soal-text">Rumus pola makan Rasulullah SAW yang terkenal adalah... <span class="soal-bab">Bab 1</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q2" value="a"> a. 1/2 makanan, 1/4 minuman, 1/4 nafas</label>
+        <label><input type="radio" name="q2" value="b"> b. 1/3 makanan, 1/3 minuman, 1/3 nafas</label>
+        <label><input type="radio" name="q2" value="c"> c. 1/4 makanan, 1/2 minuman, 1/4 nafas</label>
+        <label><input type="radio" name="q2" value="d"> d. Makan sepuasnya tanpa batas</label>
+      </div>
+    </div>
+
+    <!-- SOAL 3 - Bab 2 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">3</div>
+        <div><div class="soal-text">Hadis "Kebersihan adalah separuh dari iman" diriwayatkan oleh... <span class="soal-bab">Bab 2</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q3" value="a"> a. HR. Bukhari</label>
+        <label><input type="radio" name="q3" value="b"> b. HR. Muslim</label>
+        <label><input type="radio" name="q3" value="c"> c. HR. Tirmidzi</label>
+        <label><input type="radio" name="q3" value="d"> d. HR. Abu Daud</label>
+      </div>
+    </div>
+
+    <!-- SOAL 4 - Bab 2 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">4</div>
+        <div><div class="soal-text">Air yang suci dan mensucikan seperti air hujan, sumur, dan laut disebut... <span class="soal-bab">Bab 2</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q4" value="a"> a. Air mutanajjis</label>
+        <label><input type="radio" name="q4" value="b"> b. Air musta'mal</label>
+        <label><input type="radio" name="q4" value="c"> c. Air mutlaq</label>
+        <label><input type="radio" name="q4" value="d"> d. Air campuran</label>
+      </div>
+    </div>
+
+    <!-- SOAL 5 - Bab 2 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">5</div>
+        <div><div class="soal-text">Tayammum dilakukan sebagai pengganti wudhu ketika... <span class="soal-bab">Bab 2</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q5" value="a"> a. Malas mencari air</label>
+        <label><input type="radio" name="q5" value="b"> b. Tidak ada air atau sakit yang diperparah oleh air</label>
+        <label><input type="radio" name="q5" value="c"> c. Terburu-buru shalat</label>
+        <label><input type="radio" name="q5" value="d"> d. Tidak suka air dingin</label>
+      </div>
+    </div>
+
+    <!-- SOAL 6 - Bab 3 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">6</div>
+        <div><div class="soal-text">Makanan sunnah yang disebut dalam Al-Qur'an (QS. An-Nahl: 69) dan memiliki khasiat antibakteri alami adalah... <span class="soal-bab">Bab 3</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q6" value="a"> a. Kurma</label>
+        <label><input type="radio" name="q6" value="b"> b. Madu</label>
+        <label><input type="radio" name="q6" value="c"> c. Minyak zaitun</label>
+        <label><input type="radio" name="q6" value="d"> d. Habbatussauda</label>
+      </div>
+    </div>
+
+    <!-- SOAL 7 - Bab 3 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">7</div>
+        <div><div class="soal-text">Proses di mana tubuh membersihkan dan mendaur ulang sel-sel rusak saat puasa disebut... <span class="soal-bab">Bab 3</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q7" value="a"> a. Metabolisme</label>
+        <label><input type="radio" name="q7" value="b"> b. Autophagy</label>
+        <label><input type="radio" name="q7" value="c"> c. Fotosintesis</label>
+        <label><input type="radio" name="q7" value="d"> d. Oksidasi</label>
+      </div>
+    </div>
+
+    <!-- SOAL 8 - Bab 4 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">8</div>
+        <div><div class="soal-text">Tingkatan jiwa yang selalu menyuruh pada keburukan dan hawa nafsu disebut... <span class="soal-bab">Bab 4</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q8" value="a"> a. Nafs Lawwamah</label>
+        <label><input type="radio" name="q8" value="b"> b. Nafs Mutmainnah</label>
+        <label><input type="radio" name="q8" value="c"> c. Nafs Ammarah</label>
+        <label><input type="radio" name="q8" value="d"> d. Nafs Radhiah</label>
+      </div>
+    </div>
+
+    <!-- SOAL 9 - Bab 4 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">9</div>
+        <div><div class="soal-text">Ayat "Ala bi dzikrillahi tatmainnul qulub" terdapat dalam surat... <span class="soal-bab">Bab 4</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q9" value="a"> a. Al-Baqarah: 152</label>
+        <label><input type="radio" name="q9" value="b"> b. Ar-Ra'd: 28</label>
+        <label><input type="radio" name="q9" value="c"> c. Al-Hujurat: 12</label>
+        <label><input type="radio" name="q9" value="d"> d. Asy-Syu'ara: 89</label>
+      </div>
+    </div>
+
+    <!-- SOAL 10 - Bab 4 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">10</div>
+        <div><div class="soal-text">Puncak kesehatan mental spiritual dalam Islam adalah tercapainya... <span class="soal-bab">Bab 4</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q10" value="a"> a. Nafs Ammarah</label>
+        <label><input type="radio" name="q10" value="b"> b. Nafs Lawwamah</label>
+        <label><input type="radio" name="q10" value="c"> c. Nafs Mutmainnah</label>
+        <label><input type="radio" name="q10" value="d"> d. Qalbun Maridh</label>
+      </div>
+    </div>
+
+    <!-- SOAL 11 - Bab 5 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">11</div>
+        <div><div class="soal-text">Tiga jenis olahraga yang secara khusus dianjurkan Rasulullah SAW untuk diajarkan kepada anak-anak adalah... <span class="soal-bab">Bab 5</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q11" value="a"> a. Sepak bola, basket, voli</label>
+        <label><input type="radio" name="q11" value="b"> b. Memanah, berenang, berkuda</label>
+        <label><input type="radio" name="q11" value="c"> c. Lari maraton, angkat besi, tinju</label>
+        <label><input type="radio" name="q11" value="d"> d. Catur, karate, senam</label>
+      </div>
+    </div>
+
+    <!-- SOAL 12 - Bab 5 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">12</div>
+        <div><div class="soal-text">Hormon yang dilepaskan tubuh saat berolahraga sehingga membuat perasaan lebih bahagia disebut... <span class="soal-bab">Bab 5</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q12" value="a"> a. Adrenalin</label>
+        <label><input type="radio" name="q12" value="b"> b. Endorfin</label>
+        <label><input type="radio" name="q12" value="c"> c. Kortisol</label>
+        <label><input type="radio" name="q12" value="d"> d. Insulin</label>
+      </div>
+    </div>
+
+    <!-- SOAL 13 - Bab 6 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">13</div>
+        <div><div class="soal-text">Demam Berdarah Dengue (DBD) ditularkan melalui... <span class="soal-bab">Bab 6</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q13" value="a"> a. Udara (airborne)</label>
+        <label><input type="radio" name="q13" value="b"> b. Makanan terkontaminasi</label>
+        <label><input type="radio" name="q13" value="c"> c. Gigitan nyamuk Aedes aegypti</label>
+        <label><input type="radio" name="q13" value="d"> d. Kontak langsung dengan penderita</label>
+      </div>
+    </div>
+
+    <!-- SOAL 14 - Bab 6 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">14</div>
+        <div><div class="soal-text">Ketika sebagian besar populasi divaksinasi sehingga rantai penularan terputus, konsep ini disebut... <span class="soal-bab">Bab 6</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q14" value="a"> a. Imunitas individu</label>
+        <label><input type="radio" name="q14" value="b"> b. Herd immunity (imunitas kelompok)</label>
+        <label><input type="radio" name="q14" value="c"> c. Resistensi antibiotik</label>
+        <label><input type="radio" name="q14" value="d"> d. Karantina wilayah</label>
+      </div>
+    </div>
+
+    <!-- SOAL 15 - Bab 6 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">15</div>
+        <div><div class="soal-text">Upaya 3M Plus untuk mencegah DBD terdiri dari Menguras, Menutup, dan... <span class="soal-bab">Bab 6</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q15" value="a"> a. Membersihkan</label>
+        <label><input type="radio" name="q15" value="b"> b. Mendaur ulang</label>
+        <label><input type="radio" name="q15" value="c"> c. Mengubur</label>
+        <label><input type="radio" name="q15" value="d"> d. Membakar</label>
+      </div>
+    </div>
+
+    <!-- SOAL 16 - Bab 7 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">16</div>
+        <div><div class="soal-text">Prinsip dasar P3K dikenal dengan istilah 3P, yaitu... <span class="soal-bab">Bab 7</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q16" value="a"> a. Pengamanan, Penilaian, Penanganan</label>
+        <label><input type="radio" name="q16" value="b"> b. Penjemputan, Perawatan, Pemulangan</label>
+        <label><input type="radio" name="q16" value="c"> c. Panggilan, Pertolongan, Pembiayaan</label>
+        <label><input type="radio" name="q16" value="d"> d. Pencarian, P3K, Pemakaman</label>
+      </div>
+    </div>
+
+    <!-- SOAL 17 - Bab 7 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">17</div>
+        <div><div class="soal-text">Penanganan awal yang benar untuk luka bakar ringan adalah... <span class="soal-bab">Bab 7</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q17" value="a"> a. Mengoleskan pasta gigi atau kecap</label>
+        <label><input type="radio" name="q17" value="b"> b. Menyiram dengan air mengalir yang sejuk selama 10-20 menit</label>
+        <label><input type="radio" name="q17" value="c"> c. Memecahkan gelembung (blister) yang muncul</label>
+        <label><input type="radio" name="q17" value="d"> d. Mengoleskan minyak goreng</label>
+      </div>
+    </div>
+
+    <!-- SOAL 18 - Bab 7 -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">18</div>
+        <div><div class="soal-text">Posisi "Recovery Position" (miring stabil) pada korban pingsan bertujuan untuk... <span class="soal-bab">Bab 7</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q18" value="a"> a. Membuat korban cepat bangun</label>
+        <label><input type="radio" name="q18" value="b"> b. Menjaga jalan napas tetap terbuka dan mencegah tersedak jika muntah</label>
+        <label><input type="radio" name="q18" value="c"> c. Menghentikan pendarahan di kepala</label>
+        <label><input type="radio" name="q18" value="d"> d. Mendinginkan suhu tubuh</label>
+      </div>
+    </div>
+
+    <!-- SOAL 19 - Integratif -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">19</div>
+        <div><div class="soal-text">Ayat Al-Qur'an yang menjelaskan bahwa memelihara kehidupan satu manusia pahalanya seperti memelihara seluruh manusia terdapat dalam surat... <span class="soal-bab">Bab 7</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q19" value="a"> a. Al-Baqarah: 195</label>
+        <label><input type="radio" name="q19" value="b"> b. Al-Maidah: 32</label>
+        <label><input type="radio" name="q19" value="c"> c. Asy-Syu'ara: 80</label>
+        <label><input type="radio" name="q19" value="d"> d. Al-Hujurat: 12</label>
+      </div>
+    </div>
+
+    <!-- SOAL 20 - Integratif -->
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">20</div>
+        <div><div class="soal-text">Berikut yang merupakan penerapan konsep kesehatan holistik Islami dalam kehidupan sehari-hari adalah... <span class="soal-bab">Integratif</span></div></div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q20" value="a"> a. Hanya fokus pada kesehatan fisik tanpa memperhatikan spiritual</label>
+        <label><input type="radio" name="q20" value="b"> b. Menjaga makanan halal-thayyib, shalat khusyuk, olahraga, dan bersuci secara seimbang</label>
+        <label><input type="radio" name="q20" value="c"> c. Berpuasa sepanjang tahun tanpa makan</label>
+        <label><input type="radio" name="q20" value="d"> d. Menghindari semua aktivitas fisik agar tidak lelah</label>
+      </div>
+    </div>
+
+    <!-- ==================== ESSAI ==================== -->
+    <div class="section-title">✍️ Bagian B: Soal Esai (5 Soal)</div>
+    <p style="background: #fef3c7; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; color: #92400e;">
+      <strong>Petunjuk:</strong> Jawablah soal-soal berikut dengan jelas, sistematis, dan sertakan dalil (Al-Qur'an/Hadis) jika memungkinkan. Setiap soal bernilai 10 poin.
+    </p>
+
+    <div class="essai-box">
+      <div class="soal-header">
+        <div class="soal-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">1</div>
+        <div><div class="soal-text">Jelaskan tiga dimensi kesehatan dalam Islam (jasmani, rohani, sosial) dan berikan contoh konkret bagaimana seorang siswa madrasah dapat menjaga ketiga dimensi tersebut dalam kehidupan sehari-hari! <span class="soal-bab">Bab 1</span></div></div>
+      </div>
+      <textarea name="essai1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essai-box">
+      <div class="soal-header">
+        <div class="soal-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">2</div>
+        <div><div class="soal-text">Sebutkan dan jelaskan minimal 4 adab makan dalam Islam beserta manfaat kesehatannya secara ilmiah! Sertakan dalil hadis yang mendukung! <span class="soal-bab">Bab 3</span></div></div>
+      </div>
+      <textarea name="essai2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essai-box">
+      <div class="soal-header">
+        <div class="soal-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">3</div>
+        <div><div class="soal-text">Mengapa dzikir dan shalat khusyuk dapat dikategorikan sebagai terapi kesehatan mental? Jelaskan hubungannya dengan konsep mindfulness dalam psikologi modern dan sertakan dalil dari Al-Qur'an! <span class="soal-bab">Bab 4</span></div></div>
+      </div>
+      <textarea name="essai3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essai-box">
+      <div class="soal-header">
+        <div class="soal-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">4</div>
+        <div><div class="soal-text">Jelaskan konsep rantai penularan penyakit (6 mata rantai) dan berikan contoh konkret bagaimana seorang siswa madrasah dapat memutus minimal 3 mata rantai tersebut di lingkungan sekolah! <span class="soal-bab">Bab 6</span></div></div>
+      </div>
+      <textarea name="essai4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="essai-box">
+      <div class="soal-header">
+        <div class="soal-num" style="background: linear-gradient(135deg, #f59e0b, #d97706);">5</div>
+        <div><div class="soal-text">Seorang teman Anda pingsan saat upacara di madrasah. Jelaskan langkah-langkah P3K yang harus Anda lakukan secara berurutan, mulai dari penilaian kondisi hingga pertolongan pertama, serta jelaskan dasar dalil Islam tentang kewajiban menolong sesama! <span class="soal-bab">Bab 7</span></div></div>
+      </div>
+      <textarea name="essai5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+    </div>
+
+    <div class="btn-container">
+      <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ Submit Jawaban PG</button>
+    </div>
+  </form>
+
+  <!-- HASIL PG -->
+  <div class="hasil" id="hasil">
+    <h2>🎉 Hasil Pilihan Ganda Anda</h2>
+    <div class="skor" id="skorAkhir">0</div>
+    <div>Nilai PG dari 100</div>
+    <div class="predikat" id="predikat">-</div>
+    <p id="pesanHasil" style="margin-top: 1rem; color: #64748b;"></p>
+    <div style="background: #ede9fe; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; text-align: left;">
+      <h4 style="color: #5b21b6; margin-bottom: 0.8rem;">📊 Distribusi Nilai:</h4>
+      <p>• <strong>Pilihan Ganda:</strong> <span id="nilaiPG">0</span>/100 (bobot 70%)</p>
+      <p>• <strong>Esai:</strong> Dinilai manual oleh guru (bobot 30%)</p>
+      <p>• <strong>Total UTS:</strong> (0.7 × PG) + (0.3 × Esai)</p>
+    </div>
+    <div class="btn-container" style="margin-top: 2rem;">
+      <button type="button" class="btn btn-back" onclick="togglePembahasan()">📖 Lihat Pembahasan PG</button>
+      <button type="button" class="btn btn-back" onclick="toggleKunciEssai()" style="border-color: #f59e0b; color: #f59e0b;">🔑 Lihat Panduan Esai</button>
+      <a href="index.html" class="btn btn-submit">🏠 Ke Beranda</a>
+    </div>
+  </div>
+
+  <!-- PEMBAHASAN PG -->
+  <div class="pembahasan" id="pembahasan"></div>
+
+  <!-- KUNCI ESSAI -->
+  <div class="kunci-essai" id="kunciEssai" style="display: none;">
+    <h3>🔑 Panduan Jawaban Esai (Untuk Guru/Pembelajaran)</h3>
+    <ol>
+      <li><strong>Esai 1 (Tiga Dimensi Kesehatan):</strong> Jawaban harus mencakup: (a) Sehat jasmani — contoh: makan halal-thayyib, olahraga, tidur cukup; (b) Sehat rohani — contoh: dzikir, shalat khusyuk, membaca Al-Qur'an; (c) Sehat sosial — contoh: silaturahmi, sedekah, menjaga kebersihan lingkungan. Sertakan dalil QS. Al-Baqarah: 172 atau hadis "Dua kenikmatan..."</li>
+      <li><strong>Esai 2 (Adab Makan):</strong> Minimal 4 adab: (1) Membaca Bismillah — mengaktifkan kesadaran spiritual; (2) Makan dengan tangan kanan — melatih koordinasi motorik; (3) Makan dari yang terdekat — melatih kesabaran; (4) Berhenti sebelum kenyang — mencegah beban pencernaan. Dalil: HR. Bukhari-Muslim "Ya ghulam, sammillah...". Manfaat ilmiah: pencernaan optimal, mencegah obesitas.</li>
+      <li><strong>Esai 3 (Dzikir & Mindfulness):</strong> Dzikir repetitif menurunkan kortisol (hormon stres) dan meningkatkan gelombang alfa otak. Shalat khusyuk = mindfulness Islami (hadir penuh). Dalil: QS. Ar-Ra'd: 28 "Ala bi dzikrillahi tatmainnul qulub". Hubungkan dengan konsep psikologi: fokus pada satu objek (Allah) mengurangi overthinking.</li>
+      <li><strong>Esai 4 (Rantai Penularan):</strong> 6 mata rantai: Agen patogen → Reservoir → Portal keluar → Mode penularan → Portal masuk → Inang rentan. Contoh pemutusan di madrasah: (1) Cuci tangan → memutus mode penularan; (2) Menutup mulut saat batuk → memutus portal keluar; (3) Vaksinasi & pola hidup sehat → mengurangi inang rentan.</li>
+      <li><strong>Esai 5 (P3K Pingsan):</strong> Langkah: (1) Amankan area (3P: Pengamanan); (2) Periksa kesadaran — panggil nama, tepuk bahu; (3) Baringkan di tempat datar; (4) Recovery position (miring ke kiri); (5) Longgarkan pakaian; (6) Pastikan sirkulasi udara; (7) Jangan beri makan/minum; (8) Hubungi guru/UKS. Dalil: QS. Al-Maidah: 32 — menyelamatkan satu nyawa = menyelamatkan seluruh manusia.</li>
+    </ol>
+  </div>
+
+  <div class="btn-container">
+    <a href="index.html" class="btn btn-back">🏠 Kembali ke Beranda</a>
+    <a href="9.html" class="btn btn-submit">Bab 9: HOTS →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Ujian Tengah Semester</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+<script>
+  const kunciJawaban = {
+    q1: { jawaban: 'b', pembahasan: 'Hadis HR. Bukhari no. 6412: "Dua kenikmatan yang banyak manusia tertipu di dalamnya, yaitu kesehatan dan waktu luang."' },
+    q2: { jawaban: 'b', pembahasan: 'Rumus 1/3 makanan, 1/3 minuman, 1/3 nafas (HR. Tirmidzi no. 2380) adalah dasar portion control dalam gizi modern.' },
+    q3: { jawaban: 'b', pembahasan: 'Hadis "Ath-thuhuru syathrul iman" (Kebersihan separuh iman) diriwayatkan oleh HR. Muslim no. 223.' },
+    q4: { jawaban: 'c', pembahasan: 'Air mutlaq adalah air suci dan mensucikan seperti air hujan, sumur, laut, dan salju.' },
+    q5: { jawaban: 'b', pembahasan: 'Tayammum boleh dilakukan saat tidak ada air atau ketika sakit yang diperparah oleh penggunaan air (rukhsah/keringanan).' },
+    q6: { jawaban: 'b', pembahasan: 'Madu disebutkan dalam QS. An-Nahl: 69 dan terbukti secara ilmiah sebagai antibakteri alami.' },
+    q7: { jawaban: 'b', pembahasan: 'Autophagy adalah proses regenerasi sel di mana tubuh membersihkan sel rusak saat puasa (Nobel Kedokteran 2016).' },
+    q8: { jawaban: 'c', pembahasan: 'Nafs Ammarah bissu\' adalah jiwa yang selalu menyuruh pada keburukan (QS. Yusuf: 53).' },
+    q9: { jawaban: 'b', pembahasan: 'Ayat tentang ketenangan hati melalui dzikir terdapat dalam QS. Ar-Ra\'d ayat 28.' },
+    q10: { jawaban: 'c', pembahasan: 'Nafs Mutmainnah adalah jiwa yang tenang dan tenteram, merupakan puncak kesehatan mental spiritual (QS. Al-Fajr: 27).' },
+    q11: { jawaban: 'b', pembahasan: 'Rasulullah SAW bersabda: "Ajarkanlah anak-anak kalian berenang dan memanah" serta menganjurkan berkuda (HR. Muslim).' },
+    q12: { jawaban: 'b', pembahasan: 'Endorfin adalah hormon kebahagiaan yang dilepaskan otak saat berolahraga, berfungsi mengurangi stres dan nyeri.' },
+    q13: { jawaban: 'c', pembahasan: 'DBD ditularkan melalui gigitan nyamuk Aedes aegypti yang membawa virus Dengue. Dicegah dengan 3M Plus.' },
+    q14: { jawaban: 'b', pembahasan: 'Herd immunity (imunitas kelompok) terjadi ketika sebagian besar populasi kebal, sehingga melindungi yang rentan.' },
+    q15: { jawaban: 'b', pembahasan: '3M Plus pencegahan DBD: Menguras, Menutup, Mendaur ulang, Plus: menghindari gigitan nyamuk.' },
+    q16: { jawaban: 'a', pembahasan: 'Prinsip 3P dalam P3K: Pengamanan area, Penilaian kondisi korban, dan Penanganan dasar.' },
+    q17: { jawaban: 'b', pembahasan: 'Luka bakar ringan harus segera disiram air mengalir yang sejuk. Jangan oleskan pasta gigi/kecap karena berisiko infeksi.' },
+    q18: { jawaban: 'b', pembahasan: 'Recovery position (posisi miring stabil) menjaga jalan napas tetap terbuka dan mencegah korban tersedak jika muntah.' },
+    q19: { jawaban: 'b', pembahasan: 'QS. Al-Maidah ayat 32: "...barangsiapa yang memelihara kehidupan seorang manusia, maka seolah-olah dia telah memelihara kehidupan manusia semuanya."' },
+    q20: { jawaban: 'b', pembahasan: 'Kesehatan holistik Islami mencakup keseimbangan jasmani (makan halal-thayyib, olahraga), rohani (shalat khusyuk, dzikir), dan sosial (bersuci, silaturahmi).' }
+  };
+
+  function submitQuiz() {
+    let benar = 0;
+    let total = Object.keys(kunciJawaban).length;
+    let pembahasanHTML = '<h2 style="color: #5b21b6; margin-bottom: 1.5rem; text-align: center;">📖 Pembahasan Pilihan Ganda</h2>';
+    
+    for (let i = 1; i <= total; i++) {
+      const name = 'q' + i;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const userAnswer = selected ? selected.value : '-';
+      const correct = kunciJawaban[name].jawaban;
+      const isCorrect = userAnswer === correct;
+      
+      if (isCorrect) benar++;
+      
+      pembahasanHTML += `
+        <div class="pembahasan-item ${isCorrect ? 'benar' : 'salah'}">
+          <h4>Soal ${i} <span class="status ${isCorrect ? 'benar' : 'salah'}">${isCorrect ? '✓ BENAR' : '✗ SALAH'}</span></h4>
+          <p><strong>Jawaban Anda:</strong> ${userAnswer.toUpperCase()} | <strong>Jawaban Benar:</strong> ${correct.toUpperCase()}</p>
+          <p style="margin-top: 0.5rem;"><strong>💡 Pembahasan:</strong> ${kunciJawaban[name].pembahasan}</p>
+        </div>
+      `;
+    }
+    
+    const nilai = Math.round((benar / total) * 100);
+    document.getElementById('skorAkhir').textContent = nilai;
+    document.getElementById('nilaiPG').textContent = nilai;
+    
+    let predikat = '', pesan = '', kelas = '';
+    if (nilai >= 85) { predikat = '🌟 SANGAT BAIK'; pesan = 'Masya Allah! Pemahaman Anda terhadap 7 bab sangat luar biasa. Pertahankan!'; kelas = 'sangat-baik'; }
+    else if (nilai >= 70) { predikat = '👍 BAIK'; pesan = 'Alhamdulillah, pemahaman Anda sudah baik. Lanjutkan ke Bab 9 (HOTS)!'; kelas = 'baik'; }
+    else if (nilai >= 55) { predikat = '📚 CUKUP'; pesan = 'Cukup baik, namun perlu mengulang beberapa bab sebelum lanjut ke UAS.'; kelas = 'cukup'; }
+    else { predikat = '📖 PERLU BELAJAR LAGI'; pesan = 'Jangan menyerah! Silakan baca ulang Bab 1-7 dan coba lagi.'; kelas = 'perlu-belajar'; }
+    
+    const predikatEl = document.getElementById('predikat');
+    predikatEl.textContent = predikat;
+    predikatEl.className = 'predikat ' + kelas;
+    document.getElementById('pesanHasil').textContent = pesan;
+    
+    document.getElementById('pembahasan').innerHTML = pembahasanHTML;
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('hasil').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  function togglePembahasan() {
+    const p = document.getElementById('pembahasan');
+    p.classList.toggle('show');
+    if (p.classList.contains('show')) {
+      p.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+  
+  function toggleKunciEssai() {
+    const k = document.getElementById('kunciEssai');
+    k.style.display = k.style.display === 'none' ? 'block' : 'none';
+    if (k.style.display === 'block') {
+      k.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>

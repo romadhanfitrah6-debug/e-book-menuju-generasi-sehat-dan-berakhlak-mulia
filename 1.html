@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 1 - Pengantar Kesehatan dalam Islam</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '☪'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  /* CONTAINER */
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  /* SECTION */
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  /* AYAT BOX */
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  /* HADIS BOX */
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  /* INFO CARD */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  /* LIST */
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  /* BUTTON */
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  /* QUIZ CTA */
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  /* FOOTER */
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+    .nav-links { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-container">
+    <div class="logo">☪ Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-1.html">📝 Uji Formatif</a>
+      <a href="2.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="badge">BAB 1</span>
+  <h1>Pengantar Kesehatan dalam Islam</h1>
+  <p>Memahami konsep sehat dalam perspektif Al-Qur'an dan Hadis, serta tanggung jawab manusia sebagai khalifah terhadap tubuhnya.</p>
+</section>
+
+<!-- MATERI -->
+<div class="container" id="materi">
+
+  <!-- PENDAHULUAN -->
+  <div class="section">
+    <h2>🌿 A. Pengertian Kesehatan dalam Islam</h2>
+    <p>Kesehatan merupakan salah satu nikmat terbesar yang dianugerahkan Allah SWT kepada manusia. Dalam Islam, kesehatan tidak hanya dipahami sebagai kondisi bebas dari penyakit, melainkan suatu keadaan <strong>seimbang antara jasmani, rohani, dan sosial</strong> yang memungkinkan seseorang beribadah kepada Allah dengan optimal.</p>
+    <p>Rasulullah SAW bersabda bahwa dua kenikmatan yang sering dilupakan manusia adalah <em>kesehatan dan waktu luang</em>. Ini menunjukkan betapa tingginya nilai kesehatan dalam pandangan Islam.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ</div>
+      <div class="terjemah">"Dua kenikmatan yang banyak manusia tertipu di dalamnya, yaitu kesehatan dan waktu luang."</div>
+      <span class="sumber">— HR. Bukhari no. 6412</span>
+    </div>
+  </div>
+
+  <!-- DALIL AL-QUR'AN -->
+  <div class="section">
+    <h2>📖 B. Dalil Al-Qur'an tentang Kesehatan</h2>
+    <p>Al-Qur'an sebagai pedoman hidup umat Islam memberikan banyak petunjuk tentang pentingnya menjaga kesehatan. Berikut beberapa ayat yang menjadi landasan konsep kesehatan dalam Islam:</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ</div>
+      <div class="terjemah">"Dan apabila aku sakit, Dialah (Allah) yang menyembuhkan aku."</div>
+      <span class="sumber">— QS. Asy-Syu'ara [26]: 80</span>
+    </div>
+    
+    <p>Ayat ini menegaskan bahwa <strong>Allah adalah Asy-Syafi (Maha Penyembuh)</strong>. Namun, manusia diperintahkan untuk berikhtiar menjaga kesehatan dan berobat ketika sakit.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ</div>
+      <div class="terjemah">"Makan dan minumlah, dan janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan."</div>
+      <span class="sumber">— QS. Al-A'raf [7]: 31</span>
+    </div>
+    
+    <p>Ayat ini menjadi prinsip utama <strong>gizi seimbang</strong> dalam Islam: makan dan minum secukupnya, tidak berlebihan, karena isrāf (berlebih-lebihan) adalah sumber berbagai penyakit.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ</div>
+      <div class="terjemah">"Wahai orang-orang yang beriman, makanlah di antara rezeki yang baik-baik yang Kami berikan kepadamu."</div>
+      <span class="sumber">— QS. Al-Baqarah [2]: 172</span>
+    </div>
+  </div>
+
+  <!-- KONSEP SEHAT -->
+  <div class="section">
+    <h2>💚 C. Tiga Dimensi Kesehatan dalam Islam</h2>
+    <p>Islam memandang kesehatan secara <strong>holistik</strong> (menyeluruh), mencakup tiga dimensi utama yang saling berkaitan:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🫀</div>
+        <h4>Sehat Jasmani</h4>
+        <p>Tubuh yang bugar, kuat, dan bebas dari penyakit. Diraih dengan makan halal-thayyib, olahraga, dan istirahat cukup.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🕌</div>
+        <h4>Sehat Rohani</h4>
+        <p>Hati yang tenang, jiwa yang dekat dengan Allah. Diraih dengan dzikir, shalat khusyuk, dan akhlak mulia.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🤝</div>
+        <h4>Sehat Sosial</h4>
+        <p>Hubungan baik dengan sesama dan lingkungan. Diraih dengan silaturahmi, sedekah, dan menjaga kebersihan lingkungan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TANGGUNG JAWAB KHALIFAH -->
+  <div class="section">
+    <h2>👑 D. Tanggung Jawab Manusia sebagai Khalifah</h2>
+    <p>Manusia diciptakan Allah sebagai <strong>khalifah fil ardh</strong> (wakil Allah di bumi). Sebagai khalifah, manusia memiliki tanggung jawab besar terhadap tubuhnya, karena tubuh adalah <em>amanah</em> dari Allah yang akan dihisab pada hari kiamat.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً</div>
+      <div class="terjemah">"Sesungguhnya Aku hendak menjadikan seorang khalifah di muka bumi."</div>
+      <span class="sumber">— QS. Al-Baqarah [2]: 30</span>
+    </div>
+    
+    <h3>Bentuk Tanggung Jawab terhadap Tubuh:</h3>
+    <ul class="styled-list">
+      <li>Menjaga makanan yang masuk (halal dan thayyib)</li>
+      <li>Menjaga kebersihan diri (thaharah) dan lingkungan</li>
+      <li>Mengistirahatkan tubuh dengan cukup dan berkualitas</li>
+      <li>Menggerakkan tubuh dengan olahraga teratur</li>
+      <li>Menghindari segala yang merusak tubuh (khamr, zina, rokok berlebihan, dll)</li>
+      <li>Berobat ketika sakit sebagai bentuk ikhtiar</li>
+    </ul>
+  </div>
+
+  <!-- PRINSIP PENCEGAHAN -->
+  <div class="section">
+    <h2>🛡️ E. Prinsip Kesehatan Preventif dalam Islam</h2>
+    <p>Islam sangat mengedepankan <strong>preventif (pencegahan)</strong> sebelum kuratif (pengobatan). Kaidah fiqih yang terkenal menyatakan:</p>
+    
+    <div class="hadis-box">
+      <div class="terjemah" style="font-style: italic; font-size: 1.1rem;">"Menolak kerusakan (mudharat) didahulukan daripada mengambil kemanfaatan."</div>
+      <span class="sumber">— Kaidah Fiqih: درء المفاسد مقدم على جلب المصالح</span>
+    </div>
+    
+    <h3>Prinsip Utama:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🍃</div>
+        <h4>1. Thaharah</h4>
+        <p>Bersuci (wudhu, mandi, siwak) adalah fondasi kebersihan dan kesehatan preventif.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🥗</div>
+        <h4>2. Halalan Thayyiban</h4>
+        <p>Makanan tidak hanya halal zatnya, tetapi juga baik dan bergizi untuk tubuh.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏃</div>
+        <h4>3. Olahraga Sunnah</h4>
+        <p>Memanah, berenang, berkuda — olahraga yang dianjurkan Rasulullah SAW.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">😴</div>
+        <h4>4. Istirahat Seimbang</h4>
+        <p>Tidur awal malam dan bangun awal pagi (qiyamul lail) untuk ritme biologis sehat.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUMUS MAKAN NABI -->
+  <div class="section">
+    <h2>🍽️ F. Rumus Makan Sehat ala Rasulullah</h2>
+    <p>Rasulullah SAW memberikan panduan pola makan yang luar biasa, yang baru diakui oleh ilmu kesehatan modern berabad-abad kemudian:</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">مَا مَلَأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ، بِحَسْبِ ابْنِ آدَمَ أُكَيْلَاتٍ يُقِمْنَ صُلْبَهُ، فَإِنْ كَانَ لَا مَحَالَةَ، فَثُلُثٌ لِطَعَامِهِ، وَثُلُثٌ لِشَرَابِهِ، وَثُلُثٌ لِنَفَسِهِ</div>
+      <div class="terjemah">"Tidaklah anak Adam memenuhi wadah yang lebih buruk dari perut. Cukuplah bagi anak Adam beberapa suapan yang bisa menegakkan tulang punggungnya. Jika tidak bisa, maka 1/3 untuk makanannya, 1/3 untuk minumannya, dan 1/3 untuk nafasnya."</div>
+      <span class="sumber">— HR. Tirmidzi no. 2380, dinilai shahih</span>
+    </div>
+    
+    <p><strong>Rumus 1/3 - 1/3 - 1/3</strong> ini adalah dasar dari prinsip <em>portion control</em> dalam ilmu gizi modern, yang terbukti mencegah obesitas, diabetes, dan penyakit metabolik lainnya.</p>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 1</h2>
+    <ul class="styled-list">
+      <li>Kesehatan dalam Islam adalah keseimbangan jasmani, rohani, dan sosial.</li>
+      <li>Al-Qur'an dan Hadis memberikan panduan lengkap tentang cara hidup sehat.</li>
+      <li>Manusia sebagai khalifah bertanggung jawab menjaga tubuh sebagai amanah Allah.</li>
+      <li>Islam mengedepankan pencegahan (preventif) daripada pengobatan.</li>
+      <li>Pola makan 1/3 - 1/3 - 1/3 adalah prinsip gizi modern yang telah diajarkan Rasulullah sejak 14 abad lalu.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 1, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-1.html" class="btn btn-primary">Mulai Uji Formatif 1 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="index.html" class="btn btn-secondary">← Kembali ke Beranda</a>
+    <a href="2.html" class="btn btn-primary">Bab 2: Thaharah →</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

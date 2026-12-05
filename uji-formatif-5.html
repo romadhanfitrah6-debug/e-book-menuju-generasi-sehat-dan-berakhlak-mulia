@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Formatif 5 - Olahraga dan Kebugaran Jasmani</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; min-height: 100vh; }
+  
+  header {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+    color: white; padding: 3rem 2rem; text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .hero p { font-size: 1.1rem; opacity: 0.95; }
+  
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  
+  .info-box {
+    background: white; padding: 1.5rem; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 2rem;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    text-align: center;
+  }
+  .info-item .num { font-size: 2rem; font-weight: bold; color: #f59e0b; }
+  .info-item .label { color: #64748b; font-size: 0.9rem; }
+  
+  .soal {
+    background: white; padding: 2rem; margin-bottom: 1.5rem;
+    border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid #f59e0b;
+    transition: 0.3s;
+  }
+  .soal:hover { transform: translateX(5px); }
+  .soal-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+  }
+  .soal-num {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white; width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; flex-shrink: 0;
+  }
+  .soal-text { font-size: 1.05rem; font-weight: 600; color: #1e293b; }
+  
+  .pilihan { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+  .pilihan label {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: #f8fafc; padding: 0.9rem 1.2rem;
+    border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: 0.2s;
+  }
+  .pilihan label:hover { background: #fef3c7; border-color: #fbbf24; }
+  .pilihan input[type="radio"] {
+    width: 20px; height: 20px; accent-color: #f59e0b; cursor: pointer;
+  }
+  
+  .btn-container { text-align: center; margin: 2rem 0; }
+  .btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  }
+  .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5); }
+  .btn-back {
+    background: white; color: #f59e0b; border: 2px solid #f59e0b;
+    margin-right: 1rem;
+  }
+  .btn-back:hover { background: #f59e0b; color: white; }
+  
+  .hasil {
+    display: none; background: white; padding: 2.5rem;
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 2rem 0; text-align: center;
+  }
+  .hasil.show { display: block; animation: fadeIn 0.5s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hasil h2 { color: #0f766e; font-size: 2rem; margin-bottom: 1rem; }
+  .skor {
+    font-size: 4rem; font-weight: bold; margin: 1rem 0;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .predikat {
+    display: inline-block; padding: 0.5rem 1.5rem;
+    border-radius: 50px; font-weight: bold; margin: 1rem 0;
+    font-size: 1.2rem;
+  }
+  .predikat.sangat-baik { background: #dcfce7; color: #166534; }
+  .predikat.baik { background: #dbeafe; color: #1e40af; }
+  .predikat.cukup { background: #fef3c7; color: #92400e; }
+  .predikat.perlu-belajar { background: #fee2e2; color: #991b1b; }
+  
+  .pembahasan { display: none; margin-top: 2rem; }
+  .pembahasan.show { display: block; }
+  .pembahasan-item {
+    background: white; padding: 1.5rem; margin-bottom: 1rem;
+    border-radius: 10px; border-left: 5px solid #0d9488;
+  }
+  .pembahasan-item.benar { border-left-color: #10b981; background: #f0fdf4; }
+  .pembahasan-item.salah { border-left-color: #ef4444; background: #fef2f2; }
+  .pembahasan-item h4 { margin-bottom: 0.5rem; }
+  .pembahasan-item .status {
+    display: inline-block; padding: 0.2rem 0.8rem;
+    border-radius: 50px; font-size: 0.85rem; font-weight: bold;
+    margin-left: 0.5rem;
+  }
+  .status.benar { background: #10b981; color: white; }
+  .status.salah { background: #ef4444; color: white; }
+  
+  footer {
+    background: #d97706; color: white;
+    padding: 2rem; text-align: center; margin-top: 3rem;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.8rem; }
+    .soal { padding: 1.2rem; }
+    .skor { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">📝 Uji Formatif 5</div>
+    <nav class="nav-links">
+      <a href="5.html">← Kembali ke Materi</a>
+      <a href="index.html">🏠 Beranda</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 5</span>
+  <h1>Uji Formatif</h1>
+  <p>Olahraga dan Kebugaran Jasmani</p>
+</section>
+
+<div class="container">
+
+  <div class="info-box">
+    <div class="info-item">
+      <div class="num">10</div>
+      <div class="label">Jumlah Soal</div>
+    </div>
+    <div class="info-item">
+      <div class="num">20</div>
+      <div class="label">Menit</div>
+    </div>
+    <div class="info-item">
+      <div class="num">100</div>
+      <div class="label">Nilai Maksimal</div>
+    </div>
+  </div>
+
+  <form id="quizForm">
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">1</div>
+        <div class="soal-text">Rasulullah SAW bersabda, "Mukmin yang kuat lebih ... dan lebih dicintai Allah daripada mukmin yang lemah."</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q1" value="a"> a. Kaya</label>
+        <label><input type="radio" name="q1" value="b"> b. Baik</label>
+        <label><input type="radio" name="q1" value="c"> c. Pintar</label>
+        <label><input type="radio" name="q1" value="d"> d. Terkenal</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">2</div>
+        <div class="soal-text">Tiga jenis olahraga yang secara khusus dianjurkan Rasulullah SAW untuk diajarkan kepada anak-anak adalah...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q2" value="a"> a. Sepak bola, basket, voli</label>
+        <label><input type="radio" name="q2" value="b"> b. Memanah, berenang, berkuda</label>
+        <label><input type="radio" name="q2" value="c"> c. Lari maraton, angkat besi, tinju</label>
+        <label><input type="radio" name="q2" value="d"> d. Catur, karate, senam</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">3</div>
+        <div class="soal-text">Hormon yang dilepaskan tubuh saat berolahraga sehingga membuat perasaan lebih bahagia dan mengurangi stres disebut...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q3" value="a"> a. Adrenalin</label>
+        <label><input type="radio" name="q3" value="b"> b. Endorfin</label>
+        <label><input type="radio" name="q3" value="c"> c. Kortisol</label>
+        <label><input type="radio" name="q3" value="d"> d. Insulin</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">4</div>
+        <div class="soal-text">Berikut yang <u>bukan</u> merupakan adab berolahraga dalam Islam adalah...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q4" value="a"> a. Menutup aurat dengan pakaian yang sopan</label>
+        <label><input type="radio" name="q4" value="b"> b. Menjadikan olahraga sebagai alasan meninggalkan shalat wajib</label>
+        <label><input type="radio" name="q4" value="c"> c. Menjaga sportivitas dan tidak curang</label>
+        <label><input type="radio" name="q4" value="d"> d. Melakukan pemanasan untuk mencegah cedera</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">5</div>
+        <div class="soal-text">Gaya hidup sedenter adalah kondisi di mana seseorang...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q5" value="a"> a. Terlalu banyak bergerak dan kurang istirahat</label>
+        <label><input type="radio" name="q5" value="b"> b. Terlalu banyak duduk/berbaring dan kurang aktivitas fisik</label>
+        <label><input type="radio" name="q5" value="c"> c. Hanya makan makanan organik</label>
+        <label><input type="radio" name="q5" value="d"> d. Tidur lebih dari 10 jam sehari</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">6</div>
+        <div class="soal-text">Olahraga berenang sangat baik untuk kesehatan karena...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q6" value="a"> a. Hanya melatih otot kaki</label>
+        <label><input type="radio" name="q6" value="b"> b. Melatih hampir seluruh otot tubuh dan meningkatkan kapasitas paru-paru</label>
+        <label><input type="radio" name="q6" value="c"> c. Membuat tubuh menjadi lebih berat</label>
+        <label><input type="radio" name="q6" value="d"> d. Tidak membutuhkan energi</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">7</div>
+        <div class="soal-text">Aturan 20-20-20 yang baik diterapkan saat belajar atau menatap layar gadget bertujuan untuk...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q7" value="a"> a. Menghemat baterai gadget</label>
+        <label><input type="radio" name="q7" value="b"> b. Mencegah mata lelah dan menjaga kesehatan postur</label>
+        <label><input type="radio" name="q7" value="c"> c. Menambah waktu bermain game</label>
+        <label><input type="radio" name="q7" value="d"> d. Membuat mata menjadi rabun</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">8</div>
+        <div class="soal-text">Dampak negatif dari gaya hidup sedenter bagi pelajar adalah...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q8" value="a"> a. Tubuh menjadi lebih bugar dan berenergi</label>
+        <label><input type="radio" name="q8" value="b"> b. Meningkatkan konsentrasi belajar secara drastis</label>
+        <label><input type="radio" name="q8" value="c"> c. Memicu sakit punggung, obesitas, dan penurunan konsentrasi</label>
+        <label><input type="radio" name="q8" value="d"> d. Membuat tidur menjadi lebih nyenyak</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">9</div>
+        <div class="soal-text">Niat yang paling tepat saat seorang muslim melakukan olahraga adalah...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q9" value="a"> a. Agar dipuji teman-teman</label>
+        <label><input type="radio" name="q9" value="b"> b. Untuk menjaga kesehatan agar kuat beribadah kepada Allah</label>
+        <label><input type="radio" name="q9" value="c"> c. Agar bisa mengalahkan orang lain</label>
+        <label><input type="radio" name="q9" value="d"> d. Untuk pamer kekuatan fisik</label>
+      </div>
+    </div>
+
+    <div class="soal">
+      <div class="soal-header">
+        <div class="soal-num">10</div>
+        <div class="soal-text">Memanah sebagai olahraga sunnah sangat baik untuk melatih...</div>
+      </div>
+      <div class="pilihan">
+        <label><input type="radio" name="q10" value="a"> a. Kecepatan lari</label>
+        <label><input type="radio" name="q10" value="b"> b. Fleksibilitas kaki</label>
+        <label><input type="radio" name="q10" value="c"> c. Fokus, ketenangan pikiran, dan koordinasi mata-tangan</label>
+        <label><input type="radio" name="q10" value="d"> d. Kekuatan suara</label>
+      </div>
+    </div>
+
+    <div class="btn-container">
+      <button type="button" class="btn btn-submit" onclick="submitQuiz()">✅ Submit Jawaban</button>
+    </div>
+  </form>
+
+  <div class="hasil" id="hasil">
+    <h2>🎉 Hasil Uji Formatif Anda</h2>
+    <div class="skor" id="skorAkhir">0</div>
+    <div>Nilai Anda dari 100</div>
+    <div class="predikat" id="predikat">-</div>
+    <p id="pesanHasil" style="margin-top: 1rem; color: #64748b;"></p>
+    <div class="btn-container" style="margin-top: 2rem;">
+      <button type="button" class="btn btn-back" onclick="togglePembahasan()">📖 Lihat Pembahasan</button>
+      <a href="5.html" class="btn btn-submit">🔁 Ulangi Materi</a>
+    </div>
+  </div>
+
+  <div class="pembahasan" id="pembahasan"></div>
+
+  <div class="btn-container">
+    <a href="5.html" class="btn btn-back">← Kembali ke Materi</a>
+    <a href="index.html" class="btn btn-submit">🏠 Ke Beranda</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Uji Formatif Bab 5</p>
+</footer>
+
+<script>
+  const kunciJawaban = {
+    q1: { jawaban: 'b', pembahasan: 'Hadis riwayat Muslim: "Mukmin yang kuat lebih baik (khairun) dan lebih dicintai Allah daripada mukmin yang lemah."' },
+    q2: { jawaban: 'b', pembahasan: 'Rasulullah SAW bersabda: "Ajarkanlah anak-anak kalian berenang dan memanah" serta menganjurkan berkuda (HR. Muslim).' },
+    q3: { jawaban: 'b', pembahasan: 'Endorfin adalah hormon kebahagiaan yang dilepaskan otak saat berolahraga, berfungsi mengurangi stres dan nyeri.' },
+    q4: { jawaban: 'b', pembahasan: 'Olahraga tidak boleh menjadi alasan meninggalkan kewajiban shalat. Shalat wajib harus tetap dilaksanakan tepat waktu.' },
+    q5: { jawaban: 'b', pembahasan: 'Gaya hidup sedenter adalah pola hidup dengan sedikit aktivitas fisik, seperti terlalu banyak duduk atau berbaring.' },
+    q6: { jawaban: 'b', pembahasan: 'Berenang menggerakkan hampir seluruh otot tubuh, melatih kardiovaskular, dan meningkatkan kapasitas paru-paru.' },
+    q7: { jawaban: 'b', pembahasan: 'Aturan 20-20-20 (setiap 20 menit, lihat objek 20 kaki, selama 20 detik) mencegah mata lelah dan menjaga postur.' },
+    q8: { jawaban: 'c', pembahasan: 'Kurang gerak menyebabkan otot kaku, penumpukan lemak (obesitas), dan aliran darah ke otak berkurang sehingga sulit fokus.' },
+    q9: { jawaban: 'b', pembahasan: 'Niat adalah fondasi ibadah. Olahraga diniatkan untuk menjaga amanah tubuh agar kuat beribadah dan berbuat kebaikan.' },
+    q10: { jawaban: 'c', pembahasan: 'Memanah melatih fokus tinggi, ketenangan jiwa, kesabaran, dan koordinasi antara mata dan tangan.' }
+  };
+
+  function submitQuiz() {
+    let benar = 0;
+    let total = Object.keys(kunciJawaban).length;
+    let pembahasanHTML = '<h2 style="color: #0f766e; margin-bottom: 1.5rem;">📖 Pembahasan Lengkap</h2>';
+    
+    for (let i = 1; i <= total; i++) {
+      const name = 'q' + i;
+      const selected = document.querySelector(`input[name="${name}"]:checked`);
+      const userAnswer = selected ? selected.value : '-';
+      const correct = kunciJawaban[name].jawaban;
+      const isCorrect = userAnswer === correct;
+      
+      if (isCorrect) benar++;
+      
+      pembahasanHTML += `
+        <div class="pembahasan-item ${isCorrect ? 'benar' : 'salah'}">
+          <h4>Soal ${i} <span class="status ${isCorrect ? 'benar' : 'salah'}">${isCorrect ? '✓ BENAR' : '✗ SALAH'}</span></h4>
+          <p><strong>Jawaban Anda:</strong> ${userAnswer.toUpperCase()} | <strong>Jawaban Benar:</strong> ${correct.toUpperCase()}</p>
+          <p style="margin-top: 0.5rem;"><strong>💡 Pembahasan:</strong> ${kunciJawaban[name].pembahasan}</p>
+        </div>
+      `;
+    }
+    
+    const nilai = Math.round((benar / total) * 100);
+    document.getElementById('skorAkhir').textContent = nilai;
+    
+    let predikat = '', pesan = '', kelas = '';
+    if (nilai >= 85) { predikat = '🌟 SANGAT BAIK'; pesan = 'Masya Allah! Tubuh dan pemahaman Anda sangat kuat. Lanjutkan!'; kelas = 'sangat-baik'; }
+    else if (nilai >= 70) { predikat = '👍 BAIK'; pesan = 'Alhamdulillah, pemahaman Anda sudah baik. Ayo terus bergerak!'; kelas = 'baik'; }
+    else if (nilai >= 55) { predikat = '📚 CUKUP'; pesan = 'Cukup baik, namun perlu mengulang materi tentang olahraga sunnah.'; kelas = 'cukup'; }
+    else { predikat = '📖 PERLU BELAJAR LAGI'; pesan = 'Jangan menyerah! Silakan baca ulang materi dan coba lagi.'; kelas = 'perlu-belajar'; }
+    
+    const predikatEl = document.getElementById('predikat');
+    predikatEl.textContent = predikat;
+    predikatEl.className = 'predikat ' + kelas;
+    document.getElementById('pesanHasil').textContent = pesan;
+    
+    document.getElementById('pembahasan').innerHTML = pembahasanHTML;
+    document.getElementById('hasil').classList.add('show');
+    document.getElementById('hasil').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  function togglePembahasan() {
+    const p = document.getElementById('pembahasan');
+    p.classList.toggle('show');
+    if (p.classList.contains('show')) {
+      p.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 4 - Kesehatan Mental dan Spiritual</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🧠'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🧠 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-4.html">📝 Uji Formatif</a>
+      <a href="5.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 4</span>
+  <h1>Kesehatan Mental dan Spiritual</h1>
+  <p>Mengelola stres, membangun ketahanan jiwa, dan menemukan ketenangan hati melalui dzikir, shalat khusyuk, dan pola pikir positif Islami.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- PENGERTIAN -->
+  <div class="section">
+    <h2>🌿 A. Kesehatan Mental dalam Perspektif Islam</h2>
+    <p>Dalam Islam, kesehatan mental erat kaitannya dengan kondisi jiwa (<em>nafs</em>) dan hati (<em>qalb</em>). Seseorang dikatakan sehat mentalnya jika memiliki <strong>Qalbun Salim</strong> (hati yang bersih dan selamat), yaitu hati yang bebas dari penyakit seperti iri, dengki, sombong, dan putus asa dari rahmat Allah.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">يَوْمَ لَا يَنْفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ</div>
+      <div class="terjemah">"(Yaitu) pada hari ketika harta dan anak-anak laki-laki tidak berguna, kecuali orang-orang yang menghadap Allah dengan hati yang bersih (Qalbun Salim)."</div>
+      <span class="sumber">— QS. Asy-Syu'ara [26]: 88-89</span>
+    </div>
+
+    <h3>Tiga Tingkatan Jiwa (Nafs) dalam Islam:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">⚠️</div>
+        <h4>Nafs Ammarah</h4>
+        <p>Jiwa yang selalu menyuruh pada keburukan dan hawa nafsu. Tingkat terendah yang harus dikendalikan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">⚖️</div>
+        <h4>Nafs Lawwamah</h4>
+        <p>Jiwa yang selalu menyesali kesalahan. Ini adalah suara hati nurani yang membuat seseorang bertaubat.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🕊️</div>
+        <h4>Nafs Mutmainnah</h4>
+        <p>Jiwa yang tenang dan tenteram karena selalu mengingat Allah. Ini adalah puncak kesehatan mental spiritual.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TANTANGAN REMAJA -->
+  <div class="section">
+    <h2>🌪️ B. Tantangan Kesehatan Mental Remaja</h2>
+    <p>Masa remaja adalah fase transisi yang penuh dinamika. Siswa madrasah tidak luput dari berbagai tekanan yang dapat memengaruhi kesehatan mental, antara lain:</p>
+    <ul class="styled-list">
+      <li><strong>Tekanan Akademik:</strong> Tuntutan nilai, ujian, dan ekspektasi orang tua.</li>
+      <li><strong>Pengaruh Media Sosial:</strong> Rasa insecure, FOMO (Fear of Missing Out), dan perundungan siber (cyberbullying).</li>
+      <li><strong>Dinamika Pertemanan:</strong> Tekanan teman sebaya (peer pressure) untuk melakukan hal negatif.</li>
+      <li><strong>Krisis Identitas:</strong> Kebingungan mencari jati diri di antara nilai tradisional dan modern.</li>
+    </ul>
+    <p>Islam memberikan panduan komprehensif untuk menghadapi semua ini dengan ketahanan mental (<em>resilience</em>) yang bersumber dari iman.</p>
+  </div>
+
+  <!-- DZIKIR -->
+  <div class="section">
+    <h2>📿 C. Dzikir: Terapi Ketenangan Jiwa</h2>
+    <p>Dzikir adalah mengingat Allah melalui ucapan, pikiran, dan perbuatan. Secara ilmiah, dzikir yang repetitif dan penuh penghayatan terbukti menurunkan hormon stres (kortisol) dan meningkatkan gelombang otak alfa yang menenangkan.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+      <div class="terjemah">"Ingatlah, hanya dengan mengingati Allah-lah hati menjadi tenteram."</div>
+      <span class="sumber">— QS. Ar-Ra'd [13]: 28</span>
+    </div>
+    
+    <h3>Praktik Dzikir Harian untuk Kesehatan Mental:</h3>
+    <ul class="styled-list">
+      <li><strong>Subhanallah, Alhamdulillah, Allahu Akbar (33x):</strong> Melatih rasa syukur dan merendahkan ego.</li>
+      <li><strong>Astaghfirullah:</strong> Melepaskan beban rasa bersalah dan memulai lembaran baru.</li>
+      <li><strong>La hawla wa la quwwata illa billah:</strong> Mengikis rasa cemas akan masa depan dengan menyerahkan segala urusan pada Allah.</li>
+    </ul>
+  </div>
+
+  <!-- SHALAT KHUSYUK -->
+  <div class="section">
+    <h2>🕌 D. Shalat Khusyuk sebagai Mindfulness Islami</h2>
+    <p>Dalam psikologi modern, dikenal teknik <em>mindfulness</em> (kesadaran penuh) untuk mengurangi stres. Dalam Islam, praktik ini sudah diajarkan melalui <strong>Shalat Khusyuk</strong> — shalat yang dilakukan dengan hadirnya hati, fokus, dan penghayatan penuh.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">جُعِلَتْ قُرَّةُ عَيْنِي فِي الصَّلَاةِ</div>
+      <div class="terjemah">"Dijadikan kesenangan (penyejuk) hatiku dalam shalat."</div>
+      <span class="sumber">— HR. An-Nasa'i no. 3939</span>
+    </div>
+    
+    <h3>Manfaat Shalat Khusyuk bagi Mental:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🧘</div>
+        <h4>Fokus & Hadir Penuh</h4>
+        <p>Melatih otak untuk fokus pada satu hal (Allah), mengurangi pikiran yang berantakan (overthinking).</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🛡️</div>
+        <h4>Mencegah Perilaku Negatif</h4>
+        <p>Shalat yang benar mencegah perbuatan keji dan mungkar, yang merupakan sumber stres psikologis (QS. Al-Ankabut: 45).</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🔋</div>
+        <h4>Recharging Spiritual</h4>
+        <p>5 kali sehari shalat adalah "pengisian ulang" energi jiwa di tengah kesibukan dunia.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUSNUZAN -->
+  <div class="section">
+    <h2>💭 E. Pola Pikir Positif (Husnuzan)</h2>
+    <p>Cara kita berpikir menentukan bagaimana kita merasa. Islam mengajarkan <strong>Husnuzan</strong> (berprasangka baik) kepada Allah dan sesama manusia sebagai fondasi kesehatan mental.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ</div>
+      <div class="terjemah">"Wahai orang-orang yang beriman! Jauhilah banyak dari prasangka, sesungguhnya sebagian prasangka itu dosa."</div>
+      <span class="sumber">— QS. Al-Hujurat [49]: 12</span>
+    </div>
+    
+    <h3>Implementasi Husnuzan:</h3>
+    <ul class="styled-list">
+      <li><strong>Kepada Allah:</strong> Yakin bahwa setiap ujian ada hikmahnya, dan Allah tidak membebani hamba di luar kemampuannya.</li>
+      <li><strong>Kepada Diri Sendiri:</strong> Memaafkan kesalahan masa lalu, percaya bahwa Allah Maha Pengampun, dan terus berusaha.</li>
+      <li><strong>Kepada Orang Lain:</strong> Tidak mudah curiga, tidak mencari-cari kesalahan (tajassus), dan melihat orang lain dari sisi baiknya.</li>
+    </ul>
+  </div>
+
+  <!-- MANAJEMEN EMOSI -->
+  <div class="section">
+    <h2>😤 F. Manajemen Emosi dan Mengendalikan Amarah</h2>
+    <p>Amarah adalah emosi wajar, namun jika tidak dikendalikan dapat merusak hubungan, kesehatan fisik (meningkatkan tekanan darah), dan pahala. Rasulullah SAW memberikan tips praktis mengelola amarah:</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">لَا تَغْضَبْ</div>
+      <div class="terjemah">"Janganlah kamu marah." (Beliau mengulanginya beberapa kali).</div>
+      <span class="sumber">— HR. Bukhari no. 6116</span>
+    </div>
+    
+    <h3>Langkah Praktis Meredam Amarah ala Nabi:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🪑</div>
+        <h4>1. Ubah Posisi</h4>
+        <p>Jika marah saat berdiri, duduklah. Jika masih marah, berbaringlah. Ini menurunkan tensi fisik.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">💧</div>
+        <h4>2. Berwudhu</h4>
+        <p>Amarah berasal dari api (sifat setan), dan air akan memadamkannya. Wudhu menenangkan saraf.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🤐</div>
+        <h4>3. Diam / Istighfar</h4>
+        <p>Tahan lisan. Baca ta'awwudz (A'udzu billahi minasy syaithanir rajim) untuk mengusir pemicu amarah.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIDUR BERKUALITAS -->
+  <div class="section">
+    <h2>😴 G. Tidur Berkualitas untuk Pemulihan Mental</h2>
+    <p>Tidur adalah waktu di mana otak memproses emosi dan memulihkan kesehatan mental. Islam mengajarkan adab tidur yang secara ilmiah terbukti meningkatkan kualitas istirahat:</p>
+    <ul class="styled-list">
+      <li><strong>Tidur lebih awal:</strong> Menghindari begadang yang merusak ritme sirkadian dan memicu kecemasan.</li>
+      <li><strong>Berwudhu sebelum tidur:</strong> Menenangkan pikiran dan tubuh.</li>
+      <li><strong>Tidur miring ke kanan:</strong> Posisi terbaik untuk kesehatan jantung dan pencernaan.</li>
+      <li><strong>Membaca Ayat Kursi & Doa Tidur:</strong> Melindungi pikiran dari gangguan dan memberikan rasa aman secara psikologis.</li>
+    </ul>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 4</h2>
+    <ul class="styled-list">
+      <li>Kesehatan mental dalam Islam bermuara pada <strong>Qalbun Salim</strong> (hati yang bersih).</li>
+      <li>Puncak kesehatan jiwa adalah <strong>Nafs Mutmainnah</strong> (jiwa yang tenteram).</li>
+      <li><strong>Dzikir</strong> adalah terapi alami untuk menurunkan stres dan kecemasan.</li>
+      <li><strong>Shalat khusyuk</strong> adalah bentuk mindfulness Islami yang melatih fokus dan ketenangan.</li>
+      <li><strong>Husnuzan</strong> (prasangka baik) melindungi mental dari racun pikiran negatif.</li>
+      <li> Mengendalikan amarah dengan mengubah posisi, wudhu, dan diam adalah sunnah yang menyehatkan.</li>
+      <li>Adab tidur Islami mendukung pemulihan mental dan fisik yang optimal.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 4, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-4.html" class="btn btn-primary">Mulai Uji Formatif 4 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="3.html" class="btn btn-secondary">← Bab 3</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="5.html" class="btn btn-primary">Bab 5: Olahraga & Kebugaran →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

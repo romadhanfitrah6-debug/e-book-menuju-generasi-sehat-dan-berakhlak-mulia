@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 3 - Pola Makan Sehat dan Halal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🥗'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .table-container { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+  th { background: linear-gradient(135deg, #0d9488, #0f766e); color: white; padding: 1rem; text-align: left; }
+  td { padding: 0.9rem 1rem; border-bottom: 1px solid #e2e8f0; }
+  tr:hover { background: #f0fdfa; }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🥗 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-3.html">📝 Uji Formatif</a>
+      <a href="4.html">Bab Berikutnya →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 3</span>
+  <h1>Pola Makan Sehat dan Halal</h1>
+  <p>Prinsip gizi seimbang, memilih makanan halal dan thayyib, serta bahaya junk food bagi pertumbuhan remaja madrasah.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- KONSEP HALAL THAYYIB -->
+  <div class="section">
+    <h2>🌿 A. Konsep Halal dan Thayyib</h2>
+    <p>Dalam Islam, makanan yang dikonsumsi tidak hanya harus <strong>halal</strong> (diizinkan oleh syariat), tetapi juga <strong>thayyib</strong> (baik, bergizi, higienis, dan tidak membahayakan tubuh). Kedua syarat ini harus terpenuhi secara bersamaan.</p>
+    
+    <div class="ayat-box">
+      <div class="arabic">يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا</div>
+      <div class="terjemah">"Wahai manusia! Makanlah dari (makanan) yang halal dan baik yang terdapat di bumi."</div>
+      <span class="sumber">— QS. Al-Baqarah [2]: 168</span>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Kriteria</th>
+            <th>Pengertian</th>
+            <th>Contoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Halal</strong></td>
+            <td>Diizinkan oleh syariat Islam (zat, cara memperoleh, dan cara mengolah)</td>
+            <td>Daging sapi yang disembelih dengan menyebut nama Allah</td>
+          </tr>
+          <tr>
+            <td><strong>Thayyib</strong></td>
+            <td>Baik, bergizi, higienis, tidak kadaluarsa, dan tidak merusak kesehatan</td>
+            <td>Sayuran segar, buah-buahan, makanan yang dimasak bersih</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- GIZI SEIMBANG -->
+  <div class="section">
+    <h2>⚖️ B. Prinsip Gizi Seimbang</h2>
+    <p>Gizi seimbang adalah susunan pangan sehari-hari yang mengandung zat gizi dalam jenis dan jumlah yang sesuai dengan kebutuhan tubuh. Prinsip ini sejalan dengan larangan Islam terhadap <em>isrāf</em> (berlebih-lebihan) dan <em>tabdzīr</em> (pemborosan).</p>
+    
+    <h3>Zat Gizi Utama yang Dibutuhkan Tubuh:</h3>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🍚</div>
+        <h4>Karbohidrat</h4>
+        <p>Sumber energi utama. Contoh: nasi, roti gandum, kentang, oatmeal.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🍗</div>
+        <h4>Protein</h4>
+        <p>Pembangun sel dan jaringan tubuh. Contoh: ikan, telur, tempe, daging.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🥑</div>
+        <h4>Lemak Sehat</h4>
+        <p>Cadangan energi dan pelindung organ. Contoh: alpukat, minyak zaitun, kacang-kacangan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🥦</div>
+        <h4>Vitamin & Mineral</h4>
+        <p>Pengatur metabolisme dan daya tahan tubuh. Contoh: sayur dan buah berwarna-warni.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAKANAN SUNNAH -->
+  <div class="section">
+    <h2>🍯 C. Makanan Sunnah Rasulullah SAW</h2>
+    <p>Rasulullah SAW sering mengonsumsi makanan tertentu yang kini terbukti secara ilmiah memiliki khasiat kesehatan luar biasa. Mengonsumsinya bernilai sunnah dan menyehatkan.</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🍯</div>
+        <h4>Madu (Honey)</h4>
+        <p>Antibakteri alami, meningkatkan imunitas, dan sumber energi cepat. Disebutkan dalam QS. An-Nahl: 69.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌑</div>
+        <h4>Habbatussauda (Jintan Hitam)</h4>
+        <p>"Penyembuh segala penyakit kecuali kematian" (HR. Bukhari). Kaya antioksidan dan anti-inflamasi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌴</div>
+        <h4>Kurma (Dates)</h4>
+        <p>Tinggi serat, kalium, dan energi alami. Sangat baik untuk kesehatan jantung dan pencernaan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🫒</div>
+        <h4>Minyak Zaitun (Olive Oil)</h4>
+        <p>Lemak sehat untuk jantung, menurunkan kolesterol jahat, dan kaya vitamin E.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🥛</div>
+        <h4>Susu (Milk)</h4>
+        <p>Sumber kalsium dan protein tinggi. Rasulullah menyebutnya sebagai minuman yang mengenyangkan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🐟</div>
+        <h4>Ikan & Daging</h4>
+        <p>Sumber protein hewani berkualitas tinggi untuk pertumbuhan otot dan otak remaja.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAHAYA JUNK FOOD -->
+  <div class="section" style="border-left-color: #ef4444;">
+    <h2 style="color: #ef4444;">⚠️ D. Bahaya Junk Food bagi Remaja</h2>
+    <p><strong>Junk food</strong> adalah makanan cepat saji yang tinggi kalori, gula, garam, dan lemak jenuh/trans, namun rendah serat, vitamin, dan mineral. Konsumsi berlebihan sangat berbahaya bagi remaja madrasah yang sedang dalam masa pertumbuhan.</p>
+    
+    <h3>Dampak Negatif Junk Food:</h3>
+    <ul class="styled-list">
+      <li><strong>Obesitas:</strong> Penumpukan lemak berlebih yang memicu diabetes tipe 2 dan penyakit jantung.</li>
+      <li><strong>Penurunan Konsentrasi:</strong> Gula berlebih menyebabkan <em>sugar crash</em>, membuat siswa cepat mengantuk dan sulit fokus belajar.</li>
+      <li><strong>Gangguan Pencernaan:</strong> Rendah serat menyebabkan sembelit dan gangguan usus.</li>
+      <li><strong>Jerawat & Masalah Kulit:</strong> Minyak trans dan gula tinggi memicu peradangan dan jerawat.</li>
+      <li><strong>Kecanduan:</strong> Kandungan MSG dan gula tinggi dapat memicu respons adiktif di otak.</li>
+    </ul>
+  </div>
+
+  <!-- ADAB MAKAN -->
+  <div class="section">
+    <h2>🤲 E. Adab Makan dan Minum dalam Islam</h2>
+    <p>Islam mengajarkan etika makan yang tidak hanya bernilai ibadah, tetapi juga terbukti baik untuk kesehatan pencernaan dan psikologis.</p>
+    
+    <div class="hadis-box">
+      <div class="arabic">يَا غُلَامُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ</div>
+      <div class="terjemah">"Wahai anak muda, sebutlah nama Allah (baca Bismillah), makanlah dengan tangan kananmu, dan makanlah makanan yang terdekat darimu."</div>
+      <span class="sumber">— HR. Bukhari no. 5376 & Muslim no. 2022</span>
+    </div>
+    
+    <h3>Adab Makan yang Menyehatkan:</h3>
+    <ul class="styled-list">
+      <li><strong>Mencuci tangan sebelum makan:</strong> Mencegah masuknya bakteri dan virus ke tubuh.</li>
+      <li><strong>Membaca Bismillah:</strong> Mengaktifkan kesadaran spiritual dan menenangkan pikiran sebelum makan.</li>
+      <li><strong>Makan dengan tangan kanan:</strong> Mengikuti sunnah dan melatih koordinasi motorik.</li>
+      <li><strong>Tidak mencela makanan:</strong> Menjaga kesehatan mental dan rasa syukur.</li>
+      <li><strong>Makan dari yang terdekat:</strong> Melatih kesabaran dan etika sosial.</li>
+      <li><strong>Berhenti sebelum kenyang:</strong> Mencegah beban berlebih pada lambung dan organ pencernaan.</li>
+    </ul>
+  </div>
+
+  <!-- PUASA DAN KESEHATAN -->
+  <div class="section">
+    <h2>🌙 F. Puasa dan Kesehatan Tubuh</h2>
+    <p>Puasa wajib (Ramadhan) maupun puasa sunnah (Senin-Kamis) memiliki manfaat kesehatan yang luar biasa, yang baru dibuktikan oleh ilmu medis modern.</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🔄</div>
+        <h4>Autophagy (Regenerasi Sel)</h4>
+        <p>Tubuh membersihkan sel-sel rusak dan mendaur ulangnya menjadi energi baru. Penemuannya meraih Nobel Kedokteran 2016.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🩸</div>
+        <h4>Menstabilkan Gula Darah</h4>
+        <p>Puasa meningkatkan sensitivitas insulin, mencegah resistensi insulin dan diabetes tipe 2.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧠</div>
+        <h4>Meningkatkan Fokus Otak</h4>
+        <p>Produksi BDNF (Brain-Derived Neurotrophic Factor) meningkat, memperbaiki memori dan konsentrasi.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">❤️</div>
+        <h4>Kesehatan Jantung</h4>
+        <p>Menurunkan kolesterol jahat (LDL), trigliserida, dan tekanan darah.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 3</h2>
+    <ul class="styled-list">
+      <li>Makanan dalam Islam harus memenuhi dua syarat: <strong>Halal</strong> (secara syariat) dan <strong>Thayyib</strong> (bergizi dan higienis).</li>
+      <li>Gizi seimbang terdiri dari karbohidrat, protein, lemak sehat, vitamin, mineral, dan air.</li>
+      <li>Makanan sunnah seperti madu, habbatussauda, kurma, dan minyak zaitun terbukti berkhasiat secara ilmiah.</li>
+      <li>Junk food berbahaya karena tinggi gula, garam, dan lemak trans, serta rendah nutrisi.</li>
+      <li>Adab makan Islami (cuci tangan, Bismillah, makan dengan kanan, berhenti sebelum kenyang) baik untuk kesehatan.</li>
+      <li>Puasa memiliki manfaat medis seperti autophagy, stabilisasi gula darah, dan kesehatan jantung.</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman Anda!</h3>
+    <p>Setelah mempelajari materi Bab 3, yuk uji pemahaman Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-3.html" class="btn btn-primary">Mulai Uji Formatif 3 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="2.html" class="btn btn-secondary">← Bab 2</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="4.html" class="btn btn-primary">Bab 4: Kesehatan Mental →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>

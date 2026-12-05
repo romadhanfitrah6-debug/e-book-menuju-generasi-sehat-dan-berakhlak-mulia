@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 9 - Menuju Generasi Sehat & Berakhlak Mulia (HOTS)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); }
+  
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 4rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🧠'; position: absolute; font-size: 20rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; opacity: 0.95; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  
+  .section {
+    background: white; padding: 2.5rem; margin-bottom: 2rem;
+    border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+  }
+  .section h2 {
+    color: #0d9488; font-size: 1.8rem; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section h3 { color: #0f766e; margin: 1.5rem 0 0.8rem; font-size: 1.3rem; }
+  .section p { margin-bottom: 1rem; text-align: justify; }
+  
+  .ayat-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-right: 5px solid #f59e0b;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+    font-style: italic;
+  }
+  .ayat-box .arabic {
+    font-size: 1.5rem; text-align: right; direction: rtl;
+    color: #78350f; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .ayat-box .terjemah { color: #92400e; font-style: normal; }
+  .ayat-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #b45309; font-size: 0.9rem;
+  }
+  
+  .hadis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-right: 5px solid #2563eb;
+    padding: 1.5rem; margin: 1.5rem 0; border-radius: 12px;
+  }
+  .hadis-box .arabic {
+    font-size: 1.4rem; text-align: right; direction: rtl;
+    color: #1e3a8a; margin-bottom: 0.8rem; font-family: 'Traditional Arabic', serif;
+  }
+  .hadis-box .terjemah { color: #1e40af; }
+  .hadis-box .sumber {
+    display: block; margin-top: 0.8rem; font-weight: bold;
+    color: #1d4ed8; font-size: 0.9rem;
+  }
+  
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem; margin: 1.5rem 0;
+  }
+  .info-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    padding: 1.5rem; border-radius: 12px;
+    border-top: 4px solid #14b8a6;
+    transition: 0.3s;
+  }
+  .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(13,148,136,0.15); }
+  .info-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .info-card h4 { color: #0f766e; margin-bottom: 0.5rem; }
+  
+  .styled-list { list-style: none; padding: 0; }
+  .styled-list li {
+    background: #f8fafc; padding: 1rem 1rem 1rem 3rem;
+    margin-bottom: 0.7rem; border-radius: 8px;
+    position: relative; border-left: 3px solid #0d9488;
+  }
+  .styled-list li::before {
+    content: '✓'; position: absolute; left: 1rem;
+    color: #0d9488; font-weight: bold; font-size: 1.2rem;
+  }
+  
+  .case-study {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    padding: 2rem; border-radius: 12px; margin: 1.5rem 0;
+    border-left: 5px solid #f59e0b;
+  }
+  .case-study h4 { color: #92400e; margin-bottom: 1rem; font-size: 1.2rem; }
+  .case-study p { color: #78350f; margin-bottom: 0.8rem; }
+  
+  .analysis-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    padding: 1.5rem; border-radius: 12px; margin: 1rem 0;
+    border-left: 5px solid #2563eb;
+  }
+  .analysis-box h4 { color: #1e40af; margin-bottom: 0.8rem; }
+  .analysis-box ul { padding-left: 1.5rem; }
+  .analysis-box li { margin-bottom: 0.5rem; color: #1e3a8a; }
+  
+  .btn-container {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin: 2rem 0;
+  }
+  .btn {
+    display: inline-block; padding: 1rem 2rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; box-shadow: 0 4px 15px rgba(13,148,136,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(13,148,136,0.5); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #0d9488; color: white; }
+  
+  .quiz-cta {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; padding: 2.5rem; border-radius: 16px;
+    text-align: center; margin: 2rem 0;
+  }
+  .quiz-cta h3 { color: #78350f; font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .quiz-cta p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+  
+  footer {
+    background: #0f766e; color: white;
+    padding: 2rem; text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo">🧠 Buku Kesehatan Madrasah</div>
+    <nav class="nav-links">
+      <a href="index.html">🏠 Beranda</a>
+      <a href="#materi">📖 Materi</a>
+      <a href="uji-formatif-9.html">📝 Uji Formatif</a>
+      <a href="10.html">UAS HOTS →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">BAB 9 - HOTS</span>
+  <h1>Menuju Generasi Sehat & Berakhlak Mulia</h1>
+  <p>Pendalaman materi melalui Higher Order Thinking Skills (HOTS): analisis kasus, evaluasi situasi, dan kreasi solusi kesehatan Islami yang komprehensif.</p>
+</section>
+
+<div class="container" id="materi">
+
+  <!-- PENGERTIAN HOTS -->
+  <div class="section">
+    <h2>🎯 A. Apa itu HOTS dalam Kesehatan Islami?</h2>
+    <p><strong>Higher Order Thinking Skills (HOTS)</strong> adalah kemampuan berpikir tingkat tinggi yang melampaui sekadar menghafal fakta. HOTS mencakup tiga level kognitif utama:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🔍</div>
+        <h4>C4 - Menganalisis</h4>
+        <p>Memecah informasi menjadi bagian-bagian, menemukan pola, dan memahami hubungan sebab-akibat dalam masalah kesehatan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">⚖️</div>
+        <h4>C5 - Mengevaluasi</h4>
+        <p>Menilai kebenaran, efektivitas, dan kelayakan suatu solusi kesehatan berdasarkan dalil dan bukti ilmiah.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">💡</div>
+        <h4>C6 - Mengkreasi</h4>
+        <p>Menghasilkan ide baru, merancang program, atau menciptakan solusi inovatif untuk masalah kesehatan di lingkungan.</p>
+      </div>
+    </div>
+    
+    <div class="ayat-box">
+      <div class="arabic">أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِنْدِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا</div>
+      <div class="terjemah">"Maka apakah mereka tidak memperhatikan Al-Qur'an? Kalau kiranya Al-Qur'an itu bukan dari sisi Allah, tentulah mereka mendapat pertentangan yang banyak di dalamnya."</div>
+      <span class="sumber">— QS. An-Nisa [4]: 82</span>
+    </div>
+    <p>Ayat ini mendorong kita untuk <strong>bertadabbur</strong> (berpikir mendalam) — inti dari HOTS dalam perspektif Islam.</p>
+  </div>
+
+  <!-- INTEGRASI MATERI -->
+  <div class="section">
+    <h2>🔗 B. Integrasi 7 Bab: Kesehatan Holistik Islami</h2>
+    <p>Sebelum masuk ke analisis kasus, mari kita integrasikan seluruh materi Bab 1-7 menjadi satu kerangka berpikir holistik:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🌿</div>
+        <h4>Bab 1: Fondasi</h4>
+        <p>Kesehatan adalah amanah Allah. Konsep halal-thayyib dan tanggung jawab khalifah.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">💧</div>
+        <h4>Bab 2: Kebersihan</h4>
+        <p>Thaharah sebagai preventif utama. Air mutlaq, wudhu, mandi wajib, dan kebersihan lingkungan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🥗</div>
+        <h4>Bab 3: Nutrisi</h4>
+        <p>Pola makan halal-thayyib, makanan sunnah, bahaya junk food, dan adab makan Islami.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🧠</div>
+        <h4>Bab 4: Mental-Spiritual</h4>
+        <p>Dzikir, shalat khusyuk, husnuzan, dan manajemen emosi untuk kesehatan jiwa.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏃</div>
+        <h4>Bab 5: Fisik</h4>
+        <p>Olahraga sunnah (memanah, berenang, berkuda) dan bahaya gaya hidup sedenter.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🦠</div>
+        <h4>Bab 6: Pencegahan</h4>
+        <p>Epidemiologi, rantai penularan, vaksinasi, dan protokol kesehatan madrasah.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🚑</div>
+        <h4>Bab 7: Darurat</h4>
+        <p>P3K: penanganan luka, pingsan, luka bakar, dan dalil menyelamatkan nyawa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KASUS 1 -->
+  <div class="section">
+    <h2>📊 C. Studi Kasus 1: Krisis Kesehatan Remaja Madrasah</h2>
+    
+    <div class="case-study">
+      <h4>🔍 Kasus: "Ahmad dan Gaya Hidup Tidak Sehat"</h4>
+      <p><strong>Situasi:</strong> Ahmad (15 tahun) adalah siswa madrasah yang aktif di organisasi. Namun, akhir-akhir ini ia sering sakit-sakitan, sulit konsentrasi belajar, dan mudah marah. Setelah diamati, ternyata:</p>
+      <ul style="padding-left: 1.5rem; margin-top: 0.8rem;">
+        <li>Sering begadang hingga jam 2 pagi untuk main game</li>
+        <li>Sarapan diganti dengan minuman kemasan tinggi gula</li>
+        <li>Jarang berolahraga dan lebih suka duduk di kamar</li>
+        <li>Sering makan junk food saat jajan di sekolah</li>
+        <li>Shalat sering terlambat dan tidak khusyuk</li>
+        <li>Mudah stres ketika ada tugas menumpuk</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>📝 Analisis HOTS (C4 - Menganalisis):</h4>
+      <ul>
+        <li><strong>Dimensi Jasmani (Bab 1, 3, 5):</strong> Pola makan tidak thayyib (junk food, gula tinggi), kurang olahraga (sedenter), tidur tidak cukup → menyebabkan obesitas, diabetes dini, dan penurunan imunitas.</li>
+        <li><strong>Dimensi Rohani (Bab 4):</strong> Shalat tidak khusyuk dan kurang dzikir → jiwa tidak tenteram (bukan Nafs Mutmainnah), mudah stres, emosi tidak stabil.</li>
+        <li><strong>Dimensi Sosial (Bab 2, 6):</strong> Kurang interaksi sehat dengan teman, potensi menular jika sakit ke teman-teman di madrasah.</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>⚖️ Evaluasi (C5 - Mengevaluasi):</h4>
+      <p>Gaya hidup Ahmad <strong>bertentangan dengan prinsip kesehatan Islami</strong> yang holistik. Ia tidak menerapkan:</p>
+      <ul>
+        <li>Rumus 1/3 Rasulullah (makan berlebihan, junk food)</li>
+        <li>Adab tidur Islami (begadang, tidak baca doa tidur)</li>
+        <li>Olahraga sunnah (tidak ada aktivitas fisik)</li>
+        <li>Manajemen stres melalui dzikir dan husnuzan</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>💡 Solusi Kreatif (C6 - Mengkreasi):</h4>
+      <p><strong>Program "Transformasi Ahmad" (30 Hari):</strong></p>
+      <ul>
+        <li><strong>Minggu 1:</strong> Perbaiki tidur (max jam 10 malam), ganti sarapan dengan kurma + susu, mulai wudhu sebelum tidur.</li>
+        <li><strong>Minggu 2:</strong> Tambahkan olahraga 30 menit/hari (jalan kaki/jogging), ganti junk food dengan buah.</li>
+        <li><strong>Minggu 3:</strong> Perbaiki shalat 5 waktu berjamaah, tambah dzikir pagi-petang, mulai puasa Senin-Kamis.</li>
+        <li><strong>Minggu 4:</strong> Evaluasi progress, tambah olahraga sunnah (renang/panahan), jadi teladan di kelas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KASUS 2 -->
+  <div class="section">
+    <h2>📊 D. Studi Kasus 2: Wabah Penyakit di Madrasah</h2>
+    
+    <div class="case-study">
+      <h4>🔍 Kasus: "KLB Influenza di Madrasah Al-Hikmah"</h4>
+      <p><strong>Situasi:</strong> Dalam seminggu, 15 siswa dari total 200 siswa Madrasah Al-Hikmah terjangkit influenza dengan gejala demam, batuk, dan pilek. Beberapa faktor yang teridentifikasi:</p>
+      <ul style="padding-left: 1.5rem; margin-top: 0.8rem;">
+        <li>Kelas kurang ventilasi (jendela selalu tertutup karena AC)</li>
+        <li>Siswa sering berbagi botol minum dan alat makan</li>
+        <li>Tidak ada tempat cuci tangan di setiap kelas</li>
+        <li>Siswa yang sakit tetap dipaksa masuk kelas</li>
+        <li>Tidak ada sosialisasi etika batuk/bersin</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>📝 Analisis Rantai Penularan (Bab 6):</h4>
+      <ul>
+        <li><strong>Reservoir:</strong> Siswa yang sakit tetap masuk kelas → menjadi sumber penularan.</li>
+        <li><strong>Portal Keluar:</strong> Batuk/bersin tanpa menutup mulut → droplet menyebar.</li>
+        <li><strong>Mode Penularan:</strong> Udara (kelas tertutup AC), kontak (berbagi botol minum).</li>
+        <li><strong>Portal Masuk:</strong> Mulut, hidung, mata siswa sehat.</li>
+        <li><strong>Inang Rentan:</strong> Siswa dengan imunitas rendah (kurang tidur, makan tidak bergizi).</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>⚖️ Evaluasi Kebijakan Madrasah:</h4>
+      <p>Kebijakan madrasah <strong>tidak sesuai dengan prinsip pencegahan penyakit</strong>:</p>
+      <ul>
+        <li>❌ Tidak ada kebijakan "sakit tetap di rumah"</li>
+        <li>❌ Ventilasi kelas buruk (AC tertutup)</li>
+        <li>❌ Tidak ada fasilitas cuci tangan yang memadai</li>
+        <li>❌ Tidak ada edukasi protokol kesehatan</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>💡 Solusi Kreatif (C6 - Mengkreasi):</h4>
+      <p><strong>Program "Madrasah Sehat 360°":</strong></p>
+      <ul>
+        <li><strong>Kebijakan:</strong> Siswa sakit wajib istirahat di rumah, surat keterangan dokter untuk kembali.</li>
+        <li><strong>Infrastruktur:</strong> Pasang tempat cuci tangan di setiap koridor, buka jendela 2x sehari untuk sirkulasi.</li>
+        <li><strong>Edukasi:</strong> Sosialisasi etika batuk/bersin, cuci tangan 6 langkah, dan pentingnya vaksinasi influenza.</li>
+        <li><strong>Monitoring:</strong> Cek suhu tubuh setiap pagi, laporan harian ke UKS.</li>
+        <li><strong>Imunitas:</strong> Program "Jumat Sehat" — senam bersama, bagi buah gratis, dan tausiyah kesehatan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KASUS 3 -->
+  <div class="section">
+    <h2>📊 E. Studi Kasus 3: Kesehatan Mental di Era Digital</h2>
+    
+    <div class="case-study">
+      <h4>🔍 Kasus: "Fatimah dan Tekanan Media Sosial"</h4>
+      <p><strong>Situasi:</strong> Fatimah (16 tahun) adalah siswi berprestasi yang aktif di media sosial. Namun, ia mulai menunjukkan tanda-tanda gangguan kesehatan mental:</p>
+      <ul style="padding-left: 1.5rem; margin-top: 0.8rem;">
+        <li>Sering membandingkan diri dengan influencer di Instagram</li>
+        <li>Merasa tidak percaya diri dengan penampilan fisik</li>
+        <li>Kecanduan scroll media sosial hingga 5 jam/hari</li>
+        <li>Mengalami cyberbullying dari komentar negatif</li>
+        <li>Mulai menarik diri dari pergaulan nyata</li>
+        <li>Sulit tidur dan sering cemas tanpa alasan jelas</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>📝 Analisis Psikologis-Spiritual (Bab 4):</h4>
+      <ul>
+        <li><strong>Nafs Ammarah:</strong> Hawa nafsu untuk terus scroll media sosial, tidak bisa mengendalikan diri.</li>
+        <li><strong>Su'uzan:</strong> Berprasangka buruk pada diri sendiri ("saya tidak cukup baik").</li>
+        <li><strong>Kurang Dzikir:</strong> Hati tidak tenteram karena lupa mengingat Allah.</li>
+        <li><strong>Gaya Hidup Sedenter:</strong> 5 jam duduk scroll HP → kurang gerak, kurang interaksi sosial nyata.</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>⚖️ Evaluasi Dampak:</h4>
+      <p>Jika tidak ditangani, Fatimah berisiko mengalami:</p>
+      <ul>
+        <li>Depresi dan kecemasan kronis</li>
+        <li>Gangguan makan (eating disorder) karena tidak puas dengan tubuh</li>
+        <li>Penurunan prestasi akademik</li>
+        <li>Isolasi sosial yang semakin dalam</li>
+      </ul>
+    </div>
+    
+    <div class="analysis-box">
+      <h4>💡 Solusi Kreatif (C6 - Mengkreasi):</h4>
+      <p><strong>Program "Digital Detox Islami" (21 Hari):</strong></p>
+      <ul>
+        <li><strong>Hari 1-7:</strong> Batasi media sosial max 1 jam/hari, ganti dengan membaca Al-Qur'an 30 menit.</li>
+        <li><strong>Hari 8-14:</strong> Unfollow akun yang membuat insecure, follow akun Islami inspiratif.</li>
+        <li><strong>Hari 15-21:</strong> Mulai hobi baru (olahraga, menulis, volunteering), perbanyak silaturahmi nyata.</li>
+        <li><strong>Spiritual:</strong> Dzikir pagi-petang, shalat tahajud, dan journaling syukur setiap malam.</li>
+        <li><strong>Sosial:</strong> Curhat pada guru BK/ustadzah, ikut komunitas positif di madrasah.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KERANGKA BERPIKIR -->
+  <div class="section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+    <h2>🧩 F. Kerangka Berpikir HOTS untuk Masalah Kesehatan</h2>
+    <p>Gunakan kerangka ini setiap menghadapi masalah kesehatan di lingkungan Anda:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">1️⃣</div>
+        <h4>Identifikasi Masalah</h4>
+        <p>Apa masalahnya? Siapa yang terdampak? Kapan dan di mana terjadi?</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">2️⃣</div>
+        <h4>Analisis Penyebab</h4>
+        <p>Mengapa masalah ini terjadi? Apa faktor jasmani, rohani, sosialnya?</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">3️⃣</div>
+        <h4>Evaluasi Dampak</h4>
+        <p>Apa akibatnya jika tidak ditangani? Bagaimana dengan perspektif Islam?</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">4️⃣</div>
+        <h4>Kreasi Solusi</h4>
+        <p>Apa solusi inovatif yang bisa diterapkan? Bagaimana mengintegrasikan dalil dan sains?</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">5️⃣</div>
+        <h4>Implementasi</h4>
+        <p>Bagaimana cara menerapkan solusi? Siapa yang terlibat? Berapa lama?</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">6️⃣</div>
+        <h4>Evaluasi Hasil</h4>
+        <p>Apakah solusi efektif? Apa yang perlu diperbaiki? Bagaimana sustainabilitasnya?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERAN GENERASI MUDA -->
+  <div class="section">
+    <h2>🌟 G. Peran Generasi Madrasah dalam Mewujudkan Kesehatan Umat</h2>
+    <p>Sebagai siswa madrasah, Anda bukan hanya objek pembelajaran, tetapi <strong>agen perubahan</strong> yang dapat membawa dampak nyata:</p>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🏠</div>
+        <h4>Di Keluarga</h4>
+        <p>Menjadi teladan pola hidup sehat, mengingatkan orang tua tentang pentingnya cek kesehatan rutin, dan mengajari adik-adik adab Islami.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏫</div>
+        <h4>Di Madrasah</h4>
+        <p>Menginisiasi program "Kader Kesehatan Madrasah", sosialisasi P3K, dan gerakan "Madrasah Bebas Junk Food".</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🌐</div>
+        <h4>Di Masyarakat</h4>
+        <p>Membuat konten edukasi kesehatan Islami di media sosial, menjadi relawan kesehatan di posyandu, dan dakwah kesehatan.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🎓</div>
+        <h4>Di Masa Depan</h4>
+        <p>Menjadi dokter, perawat, psikolog, atau ahli gizi yang mengintegrasikan ilmu medis dengan nilai-nilai Islami.</p>
+      </div>
+    </div>
+    
+    <div class="hadis-box">
+      <div class="arabic">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
+      <div class="terjemah">"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."</div>
+      <span class="sumber">— HR. Ahmad no. 14800 (Hasan)</span>
+    </div>
+  </div>
+
+  <!-- RANGKUMAN -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);">
+    <h2>📌 Rangkuman Bab 9</h2>
+    <ul class="styled-list">
+      <li>HOTS (Higher Order Thinking Skills) mencakup analisis (C4), evaluasi (C5), dan kreasi (C6).</li>
+      <li>Kesehatan Islami bersifat holistik: jasmani, rohani, dan sosial harus seimbang.</li>
+      <li>Studi kasus menunjukkan pentingnya integrasi 7 bab dalam menyelesaikan masalah kesehatan nyata.</li>
+      <li>Kerangka berpikir HOTS: Identifikasi → Analisis → Evaluasi → Kreasi → Implementasi → Evaluasi Hasil.</li>
+      <li>Generasi madrasah berperan sebagai agen perubahan kesehatan di keluarga, madrasah, masyarakat, dan masa depan.</li>
+      <li>Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya (HR. Ahmad).</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ CTA -->
+  <div class="quiz-cta">
+    <h3>📝 Uji Pemahaman HOTS Anda!</h3>
+    <p>Setelah mempelajari materi Bab 9, yuk uji kemampuan berpikir tingkat tinggi Anda melalui Uji Formatif berikut.</p>
+    <a href="uji-formatif-9.html" class="btn btn-primary">Mulai Uji Formatif 9 →</a>
+  </div>
+
+  <!-- NAVIGASI -->
+  <div class="btn-container">
+    <a href="8.html" class="btn btn-secondary">← UTS</a>
+    <a href="index.html" class="btn btn-secondary">🏠 Beranda</a>
+    <a href="10.html" class="btn btn-primary">UAS HOTS →</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Fitrah Ramadhan | Buku Panduan Kesehatan Madrasah</p>
+  <p style="opacity: 0.8; margin-top: 0.5rem;">IAIN Curup — Menuju Generasi Sehat & Berakhlak Mulia</p>
+</footer>
+
+</body>
+</html>
